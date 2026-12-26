@@ -13,11 +13,9 @@
       --butter-dark: #F2DF8A;
       --blue-pastel: #D4EBFA;
       --blue-mid: #96C8EC;
-      --blue-deep: #4A7DA3;
-      --cream: #FFFDF7;
-      --text-main: #4B5B6B;
-      --text-soft: #758696;
-      --pink-accent: #FFD6E0;
+      --blue-deep: #3A6B8F;
+      --text-main: #2F4152;
+      --text-soft: #4F6375;
     }
 
     * {
@@ -30,10 +28,6 @@
       font-family: 'Nunito', sans-serif;
       color: var(--text-main);
       background-color: var(--butter);
-      background-image:
-        linear-gradient(rgba(150, 200, 236, 0.28) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(150, 200, 236, 0.28) 1px, transparent 1px);
-      background-size: 28px 28px;
       overflow-x: hidden;
       min-height: 100vh;
     }
@@ -43,7 +37,7 @@
       height: 100vh;
     }
 
-    /* Video Latar Belakang */
+    /* Video Latar Belakang (Tampil di Cover & Halaman Utama) */
     #bg-video {
       position: fixed;
       inset: 0;
@@ -51,7 +45,7 @@
       height: 100%;
       object-fit: cover;
       z-index: -2;
-      opacity: 0.30;
+      opacity: 1;
       pointer-events: none;
     }
 
@@ -59,11 +53,11 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(180deg, rgba(255, 245, 192, 0.62), rgba(212, 235, 250, 0.68));
+      background: linear-gradient(180deg, rgba(255, 245, 192, 0.30), rgba(212, 235, 250, 0.35));
       pointer-events: none;
     }
 
-    /* Canvas Glitter / Sparkle */
+    /* Canvas Glitter Fairytale & Kupu-Kupu Hinggap */
     #glitter-canvas {
       position: fixed;
       inset: 0;
@@ -73,27 +67,28 @@
       z-index: 3;
     }
 
-    /* Cover Overlay dengan Background Mempelai */
+    #butterfly-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* Cover Overlay Transparan agar Video Latar Terlihat */
     #cover {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background-color: var(--blue-pastel);
-      background-size: cover;
-      background-position: center;
+      background: rgba(212, 235, 250, 0.22);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
-    }
-
-    #cover::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(212, 235, 250, 0.55);
-      backdrop-filter: blur(2px);
     }
 
     #cover.open {
@@ -102,73 +97,78 @@
       pointer-events: none;
     }
 
+    /* Efek Kaca (Glassmorphism) */
+    .glass-card {
+      background: rgba(255, 253, 247, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.68);
+      box-shadow: 0 10px 30px rgba(58, 107, 143, 0.16);
+    }
+
     .cover-card {
-      background: rgba(255, 253, 247, 0.92);
-      border: 3px solid var(--blue-mid);
       border-radius: 28px;
-      padding: 32px 24px;
+      padding: 30px 22px;
       max-width: 400px;
       width: 100%;
       text-align: center;
       position: relative;
       z-index: 2;
-      box-shadow: 0 14px 30px rgba(74, 125, 163, 0.22);
     }
 
     .washi-tape {
       position: absolute;
-      width: 100px;
-      height: 26px;
+      width: 96px;
+      height: 24px;
       background: repeating-linear-gradient(
         45deg,
-        var(--butter-dark),
-        var(--butter-dark) 8px,
-        var(--butter) 8px,
-        var(--butter) 16px
+        rgba(242, 223, 138, 0.82),
+        rgba(242, 223, 138, 0.82) 8px,
+        rgba(255, 245, 192, 0.82) 8px,
+        rgba(255, 245, 192, 0.82) 16px
       );
-      opacity: 0.92;
       border-radius: 4px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
 
     .washi-top {
-      top: -13px;
+      top: -12px;
       left: 50%;
       transform: translateX(-50%) rotate(-2deg);
     }
 
     .washi-tl {
       top: -10px;
-      left: -14px;
-      width: 80px;
+      left: -12px;
+      width: 78px;
       transform: rotate(-28deg);
       background: repeating-linear-gradient(
         -45deg,
-        var(--blue-mid),
-        var(--blue-mid) 7px,
-        var(--blue-pastel) 7px,
-        var(--blue-pastel) 14px
+        rgba(150, 200, 236, 0.82),
+        rgba(150, 200, 236, 0.82) 7px,
+        rgba(212, 235, 250, 0.82) 7px,
+        rgba(212, 235, 250, 0.82) 14px
       );
     }
 
     .washi-br {
       bottom: -10px;
-      right: -14px;
-      width: 80px;
+      right: -12px;
+      width: 78px;
       transform: rotate(-25deg);
     }
 
     /* Bingkai Love Scratch Card di Cover */
     .scratch-love-wrap {
       position: relative;
-      width: 170px;
-      height: 170px;
-      margin: 8px auto 14px;
+      width: 165px;
+      height: 165px;
+      margin: 6px auto 12px;
       border-radius: 50%;
       overflow: hidden;
-      border: 4px solid var(--butter-dark);
-      box-shadow: 0 8px 18px rgba(74, 125, 163, 0.2);
-      background: var(--blue-pastel);
+      border: 4px solid rgba(255, 245, 192, 0.9);
+      box-shadow: 0 8px 18px rgba(58, 107, 143, 0.22);
+      background: rgba(212, 235, 250, 0.5);
       touch-action: none;
     }
 
@@ -190,13 +190,13 @@
     .scratch-hint {
       font-size: 11px;
       color: var(--blue-deep);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 700;
     }
 
     .badge-cute {
       display: inline-block;
-      background: var(--butter);
+      background: rgba(255, 245, 192, 0.72);
       color: var(--blue-deep);
       font-family: 'Fredoka', sans-serif;
       font-size: 12px;
@@ -205,7 +205,6 @@
       border-radius: 999px;
       border: 1.5px dashed var(--blue-mid);
       margin-bottom: 10px;
-      letter-spacing: 0.5px;
     }
 
     .couple-script {
@@ -214,22 +213,22 @@
       color: var(--blue-deep);
       line-height: 1.25;
       margin-bottom: 6px;
-      text-shadow: 2px 2px 0 var(--butter);
+      text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.85);
     }
 
     .cover-date {
       font-family: 'Fredoka', sans-serif;
       font-size: 14px;
-      color: var(--text-soft);
-      margin-bottom: 16px;
+      color: var(--text-main);
+      margin-bottom: 14px;
     }
 
     .guest-box {
-      background: var(--blue-pastel);
+      background: rgba(212, 235, 250, 0.48);
       border-radius: 16px;
       padding: 10px 14px;
-      margin-bottom: 18px;
-      border: 2px dashed #fff;
+      margin-bottom: 16px;
+      border: 2px dashed rgba(255, 255, 255, 0.85);
     }
 
     .guest-box small {
@@ -255,13 +254,13 @@
       font-family: 'Fredoka', sans-serif;
       font-size: 15px;
       cursor: pointer;
-      box-shadow: 0 6px 0 #345C7A;
+      box-shadow: 0 6px 0 #264A66;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-open:active {
       transform: translateY(3px);
-      box-shadow: 0 3px 0 #345C7A;
+      box-shadow: 0 3px 0 #264A66;
     }
 
     /* Main Container */
@@ -271,21 +270,6 @@
       padding: 24px 16px 90px;
       position: relative;
       z-index: 4;
-    }
-
-    /* Floating Stickers */
-    .sticker-float {
-      position: fixed;
-      font-size: 22px;
-      pointer-events: none;
-      z-index: 2;
-      animation: floatSticker 4.5s ease-in-out infinite;
-      opacity: 0.85;
-    }
-
-    @keyframes floatSticker {
-      0%, 100% { transform: translateY(0px) rotate(-5deg); }
-      50% { transform: translateY(-10px) rotate(6deg); }
     }
 
     /* Variasi Animasi Scroll (Tidak Monoton) */
@@ -314,17 +298,13 @@
       transform: translate(0, 0) scale(1) rotate(0deg) !important;
     }
 
-    /* Diary Card */
+    /* Diary Card (Glassmorphism) */
     .diary-card {
-      background: rgba(255, 253, 247, 0.94);
-      border: 2.5px solid var(--blue-mid);
       border-radius: 26px;
       padding: 28px 20px;
       margin-bottom: 24px;
       position: relative;
       text-align: center;
-      box-shadow: 0 10px 24px rgba(74, 125, 163, 0.14);
-      backdrop-filter: blur(4px);
     }
 
     .section-title {
@@ -332,22 +312,24 @@
       font-size: 26px;
       color: var(--blue-deep);
       margin-bottom: 10px;
+      text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .quote-text {
       font-size: 13.5px;
       line-height: 1.75;
-      color: var(--text-soft);
+      color: var(--text-main);
       font-style: italic;
     }
 
     /* Polaroid Frame */
     .polaroid {
-      background: #fff;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
       padding: 12px 12px 24px;
-      border-radius: 10px;
-      box-shadow: 0 8px 20px rgba(74, 125, 163, 0.16);
-      border: 1.5px solid var(--blue-pastel);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(58, 107, 143, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
       max-width: 240px;
       margin: 18px auto 14px;
       transform: rotate(-2deg);
@@ -362,10 +344,6 @@
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 6px;
-      background: linear-gradient(135deg, var(--blue-pastel), var(--butter));
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
     }
 
@@ -382,10 +360,11 @@
       margin-top: 10px;
     }
 
-    /* Couple Info + Foto Pop-out Samping (Sesuai Contoh S.A.H (2).jpg) */
+    /* Couple Info + Foto Pop-out Samping (Glass) */
     .person-box {
-      background: var(--blue-pastel);
-      border: 2px dashed #fff;
+      background: rgba(212, 235, 250, 0.48);
+      backdrop-filter: blur(8px);
+      border: 2px dashed rgba(255, 255, 255, 0.85);
       border-radius: 20px;
       padding: 20px 14px;
       margin-top: 28px;
@@ -397,8 +376,8 @@
     }
 
     .person-box.bride {
-      background: var(--butter);
-      border-color: var(--blue-mid);
+      background: rgba(255, 245, 192, 0.52);
+      border-color: rgba(255, 255, 255, 0.9);
       padding-left: 118px;
     }
 
@@ -414,7 +393,7 @@
       max-height: 158px;
       object-fit: contain;
       pointer-events: none;
-      filter: drop-shadow(0 4px 8px rgba(74, 125, 163, 0.16));
+      filter: drop-shadow(0 4px 8px rgba(58, 107, 143, 0.2));
     }
 
     .person-box.bride .person-photo-pop {
@@ -447,15 +426,16 @@
     .person-parents {
       font-size: 12.5px;
       line-height: 1.55;
-      color: var(--text-soft);
+      color: var(--text-main);
       margin-top: 6px;
     }
 
     .amp-divider {
       font-family: 'Pacifico', cursive;
       font-size: 32px;
-      color: var(--blue-mid);
+      color: var(--blue-deep);
       margin: 14px 0 -8px;
+      text-shadow: 1px 1px 0 #fff;
     }
 
     /* Countdown */
@@ -467,8 +447,8 @@
     }
 
     .cd-item {
-      background: var(--butter);
-      border: 2px solid var(--butter-dark);
+      background: rgba(255, 245, 192, 0.62);
+      border: 2px solid rgba(255, 255, 255, 0.85);
       border-radius: 16px;
       padding: 10px 4px;
     }
@@ -483,13 +463,13 @@
 
     .cd-label {
       font-size: 11px;
-      color: var(--text-soft);
+      color: var(--text-main);
     }
 
     /* Event Box */
     .event-box {
-      background: #F4FAFF;
-      border: 2px solid var(--blue-pastel);
+      background: rgba(212, 235, 250, 0.48);
+      border: 2px solid rgba(255, 255, 255, 0.8);
       border-radius: 20px;
       padding: 18px 14px;
       margin-top: 14px;
@@ -511,13 +491,13 @@
 
     .event-sub {
       font-size: 13px;
-      color: var(--text-soft);
+      color: var(--text-main);
       margin-bottom: 12px;
     }
 
     .btn-maps {
       display: inline-block;
-      background: var(--butter);
+      background: rgba(255, 245, 192, 0.88);
       color: var(--blue-deep);
       text-decoration: none;
       font-family: 'Fredoka', sans-serif;
@@ -525,7 +505,7 @@
       font-weight: 500;
       padding: 9px 18px;
       border-radius: 999px;
-      border: 2px solid var(--butter-dark);
+      border: 2px solid #fff;
       transition: transform 0.2s ease;
     }
 
@@ -548,8 +528,8 @@
       width: 100%;
       padding: 11px 14px;
       border-radius: 14px;
-      border: 2px solid var(--blue-pastel);
-      background: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.72);
       font-family: 'Nunito', sans-serif;
       font-size: 14px;
       color: var(--text-main);
@@ -578,10 +558,10 @@
     }
 
     .wish-item {
-      background: var(--butter);
+      background: rgba(255, 245, 192, 0.65);
       border-radius: 14px;
       padding: 10px 12px;
-      border: 1.5px solid var(--butter-dark);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
     }
 
     .wish-item strong {
@@ -592,7 +572,7 @@
 
     .wish-tag {
       font-size: 10px;
-      background: var(--blue-pastel);
+      background: rgba(212, 235, 250, 0.9);
       color: var(--blue-deep);
       padding: 2px 7px;
       border-radius: 99px;
@@ -623,12 +603,13 @@
       display: none;
     }
 
-    /* Hidden Admin Trigger di Footer */
+    /* Footer */
     .footer {
       text-align: center;
       font-size: 12px;
       color: var(--blue-deep);
       margin-top: 10px;
+      text-shadow: 1px 1px 0 rgba(255,255,255,0.8);
     }
 
     .footer a {
@@ -655,7 +636,7 @@
     }
 
     .modal-box {
-      background: var(--cream);
+      background: rgba(255, 253, 247, 0.96);
       border: 3px solid var(--blue-mid);
       border-radius: 22px;
       max-width: 440px;
@@ -734,24 +715,19 @@
 </head>
 <body class="lock-scroll">
 
-  <!-- Video Latar Belakang -->
+  <!-- Video Latar Belakang (Tampil dari Cover sampai Selesai) -->
   <video id="bg-video" autoplay loop muted playsinline>
     <source id="bg-video-src" src="yaniarpan.mp4" type="video/mp4">
   </video>
   <div class="bg-overlay"></div>
 
-  <!-- Canvas Glitter / Sparkle -->
+  <!-- Canvas Glitter Fairytale & Kupu-Kupu Cantik Hinggap -->
   <canvas id="glitter-canvas"></canvas>
+  <canvas id="butterfly-canvas"></canvas>
 
-  <!-- Floating Stickers -->
-  <div class="sticker-float" style="top: 10%; left: 5%; animation-delay: 0s;">🌼</div>
-  <div class="sticker-float" style="top: 26%; right: 6%; animation-delay: 1.2s;">🎀</div>
-  <div class="sticker-float" style="bottom: 24%; left: 6%; animation-delay: 2s;">✨</div>
-  <div class="sticker-float" style="bottom: 14%; right: 7%; animation-delay: 0.7s;">🩵</div>
-
-  <!-- Cover -->
+  <!-- Cover Transparan -->
   <section id="cover">
-    <div class="cover-card">
+    <div class="cover-card glass-card">
       <div class="washi-tape washi-top"></div>
       <div class="badge-cute">The Wedding Of ✨</div>
 
@@ -782,7 +758,7 @@
   <main class="wrapper">
 
     <!-- Opening -->
-    <section class="diary-card anim-up">
+    <section class="diary-card glass-card anim-up">
       <div class="washi-tape washi-tl"></div>
       <div class="washi-tape washi-br"></div>
       <div class="badge-cute">Pastel Diary • 2027</div>
@@ -801,9 +777,9 @@
     </section>
 
     <!-- Countdown ke Tanggal 10 (Resepsi) -->
-    <section class="diary-card anim-zoom">
+    <section class="diary-card glass-card anim-zoom">
       <h2 class="section-title">Menuju Hari Resepsi</h2>
-      <p style="font-size: 13px; color: var(--text-soft);">Minggu, 10 Januari 2027</p>
+      <p style="font-size: 13px; color: var(--text-main);">Minggu, 10 Januari 2027</p>
       <div class="countdown" id="countdown">
         <div class="cd-item"><span class="cd-num" id="cd-days">0</span><span class="cd-label">Hari</span></div>
         <div class="cd-item"><span class="cd-num" id="cd-hours">0</span><span class="cd-label">Jam</span></div>
@@ -813,10 +789,10 @@
     </section>
 
     <!-- Mempelai dengan Foto Pop-out Samping -->
-    <section class="diary-card anim-up">
+    <section class="diary-card glass-card anim-up">
       <div class="washi-tape washi-top"></div>
       <h2 class="section-title">Mempelai</h2>
-      <p style="font-size: 13px; color: var(--text-soft);">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud melangsungkan pernikahan:</p>
+      <p style="font-size: 13px; color: var(--text-main);">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud melangsungkan pernikahan:</p>
 
       <div class="person-box bride anim-left">
         <img id="bridePhoto" class="person-photo-pop" src="yani.png" onerror="this.src='https://via.placeholder.com/200x260/FFF5C0/4A7DA3?text=Yani'" alt="Yani">
@@ -846,7 +822,7 @@
     </section>
 
     <!-- Jadwal Acara -->
-    <section class="diary-card anim-up">
+    <section class="diary-card glass-card anim-up">
       <h2 class="section-title">Save The Date</h2>
 
       <div class="event-box anim-left">
@@ -855,7 +831,7 @@
         <div class="event-sub" id="txtAkadPlace">Pukul: - WIB<br>Bertempat di Desa Air Nyatoh</div>
       </div>
 
-      <div class="event-box anim-right" style="background: var(--butter); border-color: var(--butter-dark);">
+      <div class="event-box anim-right" style="background: rgba(255, 245, 192, 0.52);">
         <h3>🎉 Resepsi</h3>
         <div class="event-detail" id="txtResepsiDate">Minggu, 10 Januari 2027</div>
         <div class="event-sub" id="txtResepsiPlace">Pukul: - WIB<br>Bertempat di Desa Air Nyatoh</div>
@@ -864,10 +840,10 @@
     </section>
 
     <!-- RSVP & Ucapan -->
-    <section class="diary-card anim-zoom">
+    <section class="diary-card glass-card anim-zoom">
       <div class="washi-tape washi-tl"></div>
       <h2 class="section-title">Buku Tamu &amp; Doa</h2>
-      <p style="font-size: 13px; color: var(--text-soft);">Tinggalkan ucapan manis dan konfirmasi kehadiranmu ya!</p>
+      <p style="font-size: 13px; color: var(--text-main);">Tinggalkan ucapan manis dan konfirmasi kehadiranmu ya!</p>
 
       <form class="rsvp-form" id="rsvpForm">
         <input type="text" id="rsvpName" placeholder="Nama kamu" required>
@@ -884,14 +860,14 @@
     </section>
 
     <!-- Penutup -->
-    <section class="diary-card anim-up">
+    <section class="diary-card glass-card anim-up">
       <p class="quote-text" style="font-style: normal;">
         Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
       </p>
       <div class="couple-script" style="font-size: 30px; margin-top: 12px;">Yani &amp; Arpan</div>
     </section>
 
-    <!-- Footer (Klik "S.A.H WEDDING" 3x cepat untuk membuka Login Admin tersembunyi) -->
+    <!-- Footer (Klik "S.A.H WEDDING" 3x cepat ATAU buka URL dengan ?admin=1) -->
     <div class="footer">
       Made with love by <span id="adminTrigger" style="cursor:pointer; font-weight:700;">S.A.H WEDDING</span> •
       <a href="https://wa.me/6282280688504" target="_blank" rel="noopener">082280688504</a>
@@ -910,7 +886,8 @@
         <input type="password" id="adminPassInput" class="admin-input" placeholder="Masukkan password...">
         <button class="btn-submit" style="width:100%; margin-top:10px;" onclick="loginAdmin()">Masuk</button>
         <p style="font-size:11px; color:var(--text-soft); margin-top:6px;">
-          *Default: <b>sebar123</b> (Sebar Tamu) atau <b>admin123</b> (Admin Konten)
+          *Default: <b>sebar123</b> (Sebar Tamu) atau <b>admin123</b> (Admin Konten)<br>
+          *Akses cepat via link: tambahkan <b>?admin=1</b> di belakang URL undangan.
         </p>
       </div>
 
@@ -931,9 +908,6 @@
 
         <!-- Tab Admin Konten -->
         <div id="viewKonten" style="display:none;">
-          <label class="admin-label">URL / Nama File Foto Background Cover</label>
-          <input type="text" id="cfgCoverBg" class="admin-input" placeholder="cover-bg.jpg">
-
           <label class="admin-label">URL / Nama File Foto Couple (Scratch &amp; Polaroid)</label>
           <input type="text" id="cfgCouplePhoto" class="admin-input" placeholder="couple.jpg">
 
@@ -963,11 +937,10 @@
   </div>
 
   <script>
-    const CONFIG_KEY = 'wedding_cfg_yani_arpan_v2';
+    const CONFIG_KEY = 'wedding_cfg_yani_arpan_v3';
     const STORAGE_KEY = 'wishes_yani_arpan';
 
     let appConfig = JSON.parse(localStorage.getItem(CONFIG_KEY) || JSON.stringify({
-      coverBg: '',
       couplePhoto: 'couple.jpg',
       bridePhoto: 'yani.png',
       groomPhoto: 'arpan.png',
@@ -978,9 +951,6 @@
     }));
 
     function applyConfig() {
-      if (appConfig.coverBg) {
-        document.getElementById('cover').style.backgroundImage = `url('${appConfig.coverBg}')`;
-      }
       if (appConfig.couplePhoto) {
         document.getElementById('coverCouplePhoto').src = appConfig.couplePhoto;
         document.getElementById('openingCouplePhoto').src = appConfig.couplePhoto;
@@ -998,7 +968,7 @@
     }
     applyConfig();
 
-    // Ambil nama tamu dari URL ?to=
+    // Ambil parameter URL (?to= & ?admin=1)
     const params = new URLSearchParams(window.location.search);
     const guestParam = params.get('to');
     if (guestParam) {
@@ -1006,25 +976,28 @@
       document.getElementById('guest-name').textContent = cleanName;
       document.getElementById('rsvpName').value = cleanName;
     }
+    if (params.get('admin') === '1') {
+      document.getElementById('adminModal').classList.add('show');
+    }
 
     // Scratch Love Canvas di Cover
     const sCanvas = document.getElementById('scratchCanvas');
     const sCtx = sCanvas.getContext('2d');
     function initScratch() {
-      sCanvas.width = 170;
-      sCanvas.height = 170;
+      sCanvas.width = 165;
+      sCanvas.height = 165;
       sCtx.fillStyle = '#FFD6E0';
-      sCtx.fillRect(0, 0, 170, 170);
+      sCtx.fillRect(0, 0, 165, 165);
 
       sCtx.fillStyle = '#fff';
-      sCtx.font = 'bold 54px sans-serif';
+      sCtx.font = 'bold 52px sans-serif';
       sCtx.textAlign = 'center';
       sCtx.textBaseline = 'middle';
-      sCtx.fillText('🤍', 85, 80);
+      sCtx.fillText('🤍', 82.5, 76);
 
-      sCtx.fillStyle = '#4A7DA3';
+      sCtx.fillStyle = '#3A6B8F';
       sCtx.font = 'bold 12px Nunito, sans-serif';
-      sCtx.fillText('Gesek di sini', 85, 130);
+      sCtx.fillText('Gesek di sini', 82.5, 126);
     }
     initScratch();
 
@@ -1050,51 +1023,165 @@
     }, { passive: false });
     sCanvas.addEventListener('touchend', () => isScratching = false);
 
-    // Canvas Glitter & Sparkles
+    // Canvas Glitter Blink-Blink Serbuk Fairytale
     const gCanvas = document.getElementById('glitter-canvas');
     const gCtx = gCanvas.getContext('2d');
-    let glitters = [];
-    function resizeGlitter() {
-      gCanvas.width = window.innerWidth;
-      gCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeGlitter);
-    resizeGlitter();
+    const bCanvas = document.getElementById('butterfly-canvas');
+    const bCtx = bCanvas.getContext('2d');
 
-    for (let i = 0; i < 60; i++) {
-      glitters.push({
-        x: Math.random() * gCanvas.width,
-        y: Math.random() * gCanvas.height,
-        r: Math.random() * 2.5 + 1,
-        vy: Math.random() * 0.65 + 0.2,
-        alpha: Math.random(),
-        dAlpha: (Math.random() * 0.03) + 0.01,
-        color: ['#FFFFFF', '#FFF5C0', '#D4EBFA', '#FFD6E0'][Math.floor(Math.random() * 4)]
-      });
+    function resizeCanvases() {
+      gCanvas.width = bCanvas.width = window.innerWidth;
+      gCanvas.height = bCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    const glitterColors = ['#FFFFFF', '#FFF5C0', '#FFE680', '#D4EBFA', '#FFD6E0'];
+    const glitters = Array.from({ length: 75 }, () => ({
+      x: Math.random() * gCanvas.width,
+      y: Math.random() * gCanvas.height,
+      size: Math.random() * 4 + 2,
+      vy: Math.random() * 0.55 + 0.15,
+      vx: (Math.random() - 0.5) * 0.35,
+      alpha: Math.random(),
+      dAlpha: Math.random() * 0.045 + 0.015,
+      isStar: Math.random() > 0.45,
+      color: glitterColors[Math.floor(Math.random() * glitterColors.length)]
+    }));
+
+    function drawStar(ctx, x, y, r, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        ctx.lineTo(0, -r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.rotate(Math.PI / 2);
+      }
+      ctx.fill();
+      ctx.restore();
     }
 
     function animateGlitter() {
       gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
       glitters.forEach(p => {
         p.y += p.vy;
-        if (p.y > gCanvas.height) {
-          p.y = -5;
+        p.x += p.vx;
+        if (p.y > gCanvas.height + 10) {
+          p.y = -10;
           p.x = Math.random() * gCanvas.width;
         }
         p.alpha += p.dAlpha;
-        if (p.alpha >= 1 || p.alpha <= 0.15) p.dAlpha *= -1;
+        if (p.alpha >= 1 || p.alpha <= 0.1) p.dAlpha *= -1;
 
-        gCtx.save();
-        gCtx.globalAlpha = p.alpha;
-        gCtx.fillStyle = p.color;
-        gCtx.beginPath();
-        gCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        gCtx.fill();
-        gCtx.restore();
+        if (p.isStar) {
+          drawStar(gCtx, p.x, p.y, p.size * 1.4, p.color, Math.max(0.1, p.alpha));
+        } else {
+          gCtx.save();
+          gCtx.globalAlpha = Math.max(0.1, p.alpha);
+          gCtx.fillStyle = p.color;
+          gCtx.shadowColor = p.color;
+          gCtx.shadowBlur = 6;
+          gCtx.beginPath();
+          gCtx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+          gCtx.fill();
+          gCtx.restore();
+        }
       });
       requestAnimationFrame(animateGlitter);
     }
     animateGlitter();
+
+    // Kupu-Kupu Cantik Terbang & Sesekali Hinggap
+    const butterflies = [
+      { x: 60, y: 140, tx: 140, ty: 180, color: '#96C8EC', edge: '#FFF5C0', scale: 0.9, wing: 0, state: 'fly', timer: 120 },
+      { x: window.innerWidth - 70, y: 260, tx: window.innerWidth - 110, ty: 220, color: '#FFE88A', edge: '#D4EBFA', scale: 0.78, wing: 1.5, state: 'fly', timer: 90 },
+      { x: 90, y: window.innerHeight - 160, tx: 160, ty: window.innerHeight - 210, color: '#FFD6E0', edge: '#FFF5C0', scale: 0.72, wing: 3, state: 'perch', timer: 160 }
+    ];
+
+    function drawButterfly(ctx, bf) {
+      const flap = bf.state === 'perch'
+        ? 0.45 + Math.sin(bf.wing * 0.35) * 0.18
+        : 0.25 + Math.abs(Math.sin(bf.wing)) * 0.85;
+
+      ctx.save();
+      ctx.translate(bf.x, bf.y);
+      ctx.rotate(bf.angle || 0);
+      ctx.scale(bf.scale, bf.scale);
+
+      // Sayap Kiri
+      ctx.save();
+      ctx.scale(flap, 1);
+      ctx.fillStyle = bf.color;
+      ctx.strokeStyle = bf.edge;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(-18, -18, -28, -2, -14, 8);
+      ctx.bezierCurveTo(-24, 16, -12, 26, 0, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Sayap Kanan
+      ctx.save();
+      ctx.scale(-flap, 1);
+      ctx.fillStyle = bf.color;
+      ctx.strokeStyle = bf.edge;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(-18, -18, -28, -2, -14, 8);
+      ctx.bezierCurveTo(-24, 16, -12, 26, 0, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Badan
+      ctx.fillStyle = '#3A6B8F';
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 2.2, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function animateButterflies() {
+      bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+      butterflies.forEach(bf => {
+        bf.wing += bf.state === 'perch' ? 0.08 : 0.24;
+        bf.timer--;
+
+        if (bf.state === 'fly') {
+          const dx = bf.tx - bf.x;
+          const dy = bf.ty - bf.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 10 || bf.timer <= 0) {
+            bf.state = 'perch';
+            bf.timer = 140 + Math.random() * 140;
+          } else {
+            bf.x += (dx / dist) * 1.4;
+            bf.y += (dy / dist) * 1.4;
+            bf.angle = Math.atan2(dy, dx) * 0.25;
+          }
+        } else {
+          if (bf.timer <= 0) {
+            bf.state = 'fly';
+            bf.tx = 40 + Math.random() * (bCanvas.width - 80);
+            bf.ty = 80 + Math.random() * (bCanvas.height - 160);
+            bf.timer = 180 + Math.random() * 150;
+          }
+        }
+
+        drawButterfly(bCtx, bf);
+      });
+      requestAnimationFrame(animateButterflies);
+    }
+    animateButterflies();
 
     // YouTube Music Control
     let musicPlaying = false;
@@ -1127,6 +1214,8 @@
       document.body.classList.remove('lock-scroll');
       revealOnScroll();
       loadYouTubeAudio();
+      const vid = document.getElementById('bg-video');
+      if (vid) vid.play().catch(() => {});
     }
 
     // Variasi Animasi Scroll
@@ -1148,7 +1237,7 @@
       const now = new Date().getTime();
       const diff = targetDate - now;
       if (diff <= 0) {
-        document.getElementById('countdown').innerHTML = '<div style="grid-column: span 4; font-family: Fredoka; color: #4A7DA3;">Acara Telah Dimulai 🎉</div>';
+        document.getElementById('countdown').innerHTML = '<div style="grid-column: span 4; font-family: Fredoka; color: #3A6B8F;">Acara Telah Dimulai 🎉</div>';
         return;
       }
       document.getElementById('cd-days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -1242,13 +1331,12 @@
         const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
         const item = document.createElement('div');
         item.className = 'wa-item';
-        item.innerHTML = `<strong>${escapeHtml(name)}</strong><br><a href="${link}" target="_blank" style="word-break:break-all; color:#4A7DA3;">${link}</a><br><a href="${waUrl}" target="_blank" class="btn-maps" style="margin-top:6px; padding:4px 10px; font-size:11px;">Kirim WA</a>`;
+        item.innerHTML = `<strong>${escapeHtml(name)}</strong><br><a href="${link}" target="_blank" style="word-break:break-all; color:#3A6B8F;">${link}</a><br><a href="${waUrl}" target="_blank" class="btn-maps" style="margin-top:6px; padding:4px 10px; font-size:11px;">Kirim WA</a>`;
         box.appendChild(item);
       });
     }
 
     function fillAdminFields() {
-      document.getElementById('cfgCoverBg').value = appConfig.coverBg || '';
       document.getElementById('cfgCouplePhoto').value = appConfig.couplePhoto || '';
       document.getElementById('cfgBridePhoto').value = appConfig.bridePhoto || '';
       document.getElementById('cfgGroomPhoto').value = appConfig.groomPhoto || '';
@@ -1260,7 +1348,6 @@
 
     function saveConfig() {
       appConfig = {
-        coverBg: document.getElementById('cfgCoverBg').value.trim(),
         couplePhoto: document.getElementById('cfgCouplePhoto').value.trim(),
         bridePhoto: document.getElementById('cfgBridePhoto').value.trim(),
         groomPhoto: document.getElementById('cfgGroomPhoto').value.trim(),

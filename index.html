@@ -24,6 +24,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Nunito', sans-serif;
       color: var(--text-main);
@@ -57,7 +61,7 @@
       pointer-events: none;
     }
 
-    /* Canvas Glitter Fairytale & Kupu-Kupu Hinggap */
+    /* Canvas Glitter Fairytale & Kupu-Kupu 3D */
     #glitter-canvas {
       position: fixed;
       inset: 0;
@@ -267,7 +271,7 @@
     .wrapper {
       max-width: 480px;
       margin: 0 auto;
-      padding: 24px 16px 90px;
+      padding: 24px 16px 115px;
       position: relative;
       z-index: 4;
     }
@@ -305,6 +309,7 @@
       margin-bottom: 24px;
       position: relative;
       text-align: center;
+      scroll-margin-top: 20px;
     }
 
     .section-title {
@@ -322,9 +327,9 @@
       font-style: italic;
     }
 
-    /* Polaroid Frame */
+    /* Polaroid Frame Interaktif (Klik -> Love Zoom Out) */
     .polaroid {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(8px);
       padding: 12px 12px 24px;
       border-radius: 12px;
@@ -334,10 +339,17 @@
       margin: 18px auto 14px;
       transform: rotate(-2deg);
       transition: transform 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      user-select: none;
     }
 
     .polaroid:hover {
       transform: rotate(0deg) scale(1.03);
+    }
+
+    .polaroid:active {
+      transform: scale(0.97);
     }
 
     .polaroid-img {
@@ -351,6 +363,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      pointer-events: none;
     }
 
     .polaroid-caption {
@@ -360,7 +373,32 @@
       margin-top: 10px;
     }
 
-    /* Couple Info + Foto Pop-out Samping (Glass) */
+    /* Animasi Love Pop & Zoom Out saat Klik Foto Polaroid */
+    .love-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 28px;
+      transform: translate(-50%, -50%) scale(0.3);
+      animation: loveZoomOut 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes loveZoomOut {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+      }
+      45% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -40px))) scale(1.55) rotate(var(--rot, 10deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx2, 0px)), calc(-50% + var(--dy2, -95px))) scale(2.1) rotate(var(--rot2, -10deg));
+      }
+    }
+
+    /* Couple Info + Foto Pop-out Miring Samping (Sesuai Contoh S.A.H (2).jpg) */
     .person-box {
       background: rgba(212, 235, 250, 0.48);
       backdrop-filter: blur(8px);
@@ -372,7 +410,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 145px;
+      min-height: 148px;
     }
 
     .person-box.bride {
@@ -387,21 +425,24 @@
 
     .person-photo-pop {
       position: absolute;
-      bottom: 0;
+      bottom: 4px;
       width: 118px;
       height: auto;
       max-height: 158px;
       object-fit: contain;
       pointer-events: none;
-      filter: drop-shadow(0 4px 8px rgba(58, 107, 143, 0.2));
+      filter: drop-shadow(0 6px 10px rgba(58, 107, 143, 0.22));
+      transition: transform 0.35s ease;
     }
 
     .person-box.bride .person-photo-pop {
       left: 6px;
+      transform: rotate(-7deg);
     }
 
     .person-box.groom .person-photo-pop {
       right: 6px;
+      transform: rotate(7deg);
     }
 
     .person-info {
@@ -585,19 +626,67 @@
       color: var(--text-main);
     }
 
+    /* Menu Navigasi Bawah (Glass Pill) */
+    #bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(255, 253, 247, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 24px rgba(58, 107, 143, 0.22);
+      max-width: calc(100% - 24px);
+    }
+
+    #bottom-nav.show {
+      display: flex;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: var(--blue-deep);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 10.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn span.ico {
+      font-size: 16px;
+      line-height: 1.1;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: rgba(255, 245, 192, 0.9);
+      transform: translateY(-2px);
+    }
+
     /* Music Button */
     #music-toggle {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 50;
-      width: 44px;
-      height: 44px;
+      bottom: 80px;
+      right: 16px;
+      z-index: 55;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 2px solid #fff;
       background: var(--blue-deep);
       color: #fff;
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0,0,0,0.2);
       display: none;
@@ -721,7 +810,7 @@
   </video>
   <div class="bg-overlay"></div>
 
-  <!-- Canvas Glitter Fairytale & Kupu-Kupu Cantik Hinggap -->
+  <!-- Canvas Glitter Fairytale & Kupu-Kupu 3D + Jejak Glitter -->
   <canvas id="glitter-canvas"></canvas>
   <canvas id="butterfly-canvas"></canvas>
 
@@ -754,21 +843,30 @@
   <button id="music-toggle" onclick="toggleMusic()">🎵</button>
   <div id="yt-player-wrap" style="position:fixed; left:-9999px; width:1px; height:1px; overflow:hidden;"></div>
 
+  <!-- Menu Navigasi Bawah -->
+  <nav id="bottom-nav">
+    <a href="#sec-opening" class="nav-btn active"><span class="ico">🏠</span><span>Awal</span></a>
+    <a href="#sec-countdown" class="nav-btn"><span class="ico">⏳</span><span>Hitung</span></a>
+    <a href="#sec-mempelai" class="nav-btn"><span class="ico">💑</span><span>Mempelai</span></a>
+    <a href="#sec-acara" class="nav-btn"><span class="ico">📅</span><span>Acara</span></a>
+    <a href="#sec-rsvp" class="nav-btn"><span class="ico">💌</span><span>Ucapan</span></a>
+  </nav>
+
   <!-- Main Content -->
   <main class="wrapper">
 
     <!-- Opening -->
-    <section class="diary-card glass-card anim-up">
+    <section id="sec-opening" class="diary-card glass-card anim-up">
       <div class="washi-tape washi-tl"></div>
       <div class="washi-tape washi-br"></div>
       <div class="badge-cute">Pastel Diary • 2027</div>
       <h2 class="couple-script" style="font-size: 36px;">Yani &amp; Arpan</h2>
 
-      <div class="polaroid">
+      <div class="polaroid" id="polaroidCard" title="Klik untuk memunculkan cinta!">
         <div class="polaroid-img">
           <img id="openingCouplePhoto" src="couple.jpg" onerror="this.src='https://via.placeholder.com/400x400/FFF5C0/4A7DA3?text=Yani+%26+Arpan'" alt="Foto Pasangan">
         </div>
-        <div class="polaroid-caption">08 - 10 Januari 2027</div>
+        <div class="polaroid-caption">08 - 10 Januari 2027 (Ketuk foto 💖)</div>
       </div>
 
       <p class="quote-text">
@@ -777,7 +875,7 @@
     </section>
 
     <!-- Countdown ke Tanggal 10 (Resepsi) -->
-    <section class="diary-card glass-card anim-zoom">
+    <section id="sec-countdown" class="diary-card glass-card anim-zoom">
       <h2 class="section-title">Menuju Hari Resepsi</h2>
       <p style="font-size: 13px; color: var(--text-main);">Minggu, 10 Januari 2027</p>
       <div class="countdown" id="countdown">
@@ -788,8 +886,8 @@
       </div>
     </section>
 
-    <!-- Mempelai dengan Foto Pop-out Samping -->
-    <section class="diary-card glass-card anim-up">
+    <!-- Mempelai dengan Foto Pop-out Miring Samping -->
+    <section id="sec-mempelai" class="diary-card glass-card anim-up">
       <div class="washi-tape washi-top"></div>
       <h2 class="section-title">Mempelai</h2>
       <p style="font-size: 13px; color: var(--text-main);">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud melangsungkan pernikahan:</p>
@@ -822,7 +920,7 @@
     </section>
 
     <!-- Jadwal Acara -->
-    <section class="diary-card glass-card anim-up">
+    <section id="sec-acara" class="diary-card glass-card anim-up">
       <h2 class="section-title">Save The Date</h2>
 
       <div class="event-box anim-left">
@@ -840,7 +938,7 @@
     </section>
 
     <!-- RSVP & Ucapan -->
-    <section class="diary-card glass-card anim-zoom">
+    <section id="sec-rsvp" class="diary-card glass-card anim-zoom">
       <div class="washi-tape washi-tl"></div>
       <h2 class="section-title">Buku Tamu &amp; Doa</h2>
       <p style="font-size: 13px; color: var(--text-main);">Tinggalkan ucapan manis dan konfirmasi kehadiranmu ya!</p>
@@ -937,7 +1035,7 @@
   </div>
 
   <script>
-    const CONFIG_KEY = 'wedding_cfg_yani_arpan_v3';
+    const CONFIG_KEY = 'wedding_cfg_yani_arpan_v4';
     const STORAGE_KEY = 'wishes_yani_arpan';
 
     let appConfig = JSON.parse(localStorage.getItem(CONFIG_KEY) || JSON.stringify({
@@ -979,6 +1077,31 @@
     if (params.get('admin') === '1') {
       document.getElementById('adminModal').classList.add('show');
     }
+
+    // Efek Klik Foto Polaroid -> Muncul Love Zoom Out Cantik
+    const polaroidCard = document.getElementById('polaroidCard');
+    const loveIcons = ['💖', '💕', '💗', '💓', '🩵', '💛'];
+    polaroidCard.addEventListener('click', (e) => {
+      const rect = polaroidCard.getBoundingClientRect();
+      const baseX = e.clientX || (rect.left + rect.width / 2);
+      const baseY = e.clientY || (rect.top + rect.height / 2);
+
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement('span');
+        el.className = 'love-burst';
+        el.textContent = loveIcons[Math.floor(Math.random() * loveIcons.length)];
+        el.style.left = (baseX + (Math.random() - 0.5) * 40) + 'px';
+        el.style.top = (baseY + (Math.random() - 0.5) * 30) + 'px';
+        el.style.setProperty('--dx', (Math.random() - 0.5) * 90 + 'px');
+        el.style.setProperty('--dy', (-30 - Math.random() * 40) + 'px');
+        el.style.setProperty('--dx2', (Math.random() - 0.5) * 140 + 'px');
+        el.style.setProperty('--dy2', (-80 - Math.random() * 60) + 'px');
+        el.style.setProperty('--rot', (Math.random() - 0.5) * 40 + 'deg');
+        el.style.setProperty('--rot2', (Math.random() - 0.5) * 60 + 'deg');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 980);
+      }
+    });
 
     // Scratch Love Canvas di Cover
     const sCanvas = document.getElementById('scratchCanvas');
@@ -1055,7 +1178,7 @@
       ctx.globalAlpha = alpha;
       ctx.fillStyle = color;
       ctx.shadowColor = color;
-      ctx.shadowBlur = 8;
+      ctx.shadowBlur = 10;
       ctx.beginPath();
       for (let i = 0; i < 4; i++) {
         ctx.lineTo(0, -r);
@@ -1085,7 +1208,7 @@
           gCtx.globalAlpha = Math.max(0.1, p.alpha);
           gCtx.fillStyle = p.color;
           gCtx.shadowColor = p.color;
-          gCtx.shadowBlur = 6;
+          gCtx.shadowBlur = 8;
           gCtx.beginPath();
           gCtx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
           gCtx.fill();
@@ -1096,88 +1219,140 @@
     }
     animateGlitter();
 
-    // Kupu-Kupu Cantik Terbang & Sesekali Hinggap
+    // Kupu-Kupu 3D Fairytale dengan Jejak Serbuk Glitter
+    const wingTrails = [];
     const butterflies = [
-      { x: 60, y: 140, tx: 140, ty: 180, color: '#96C8EC', edge: '#FFF5C0', scale: 0.9, wing: 0, state: 'fly', timer: 120 },
-      { x: window.innerWidth - 70, y: 260, tx: window.innerWidth - 110, ty: 220, color: '#FFE88A', edge: '#D4EBFA', scale: 0.78, wing: 1.5, state: 'fly', timer: 90 },
-      { x: 90, y: window.innerHeight - 160, tx: 160, ty: window.innerHeight - 210, color: '#FFD6E0', edge: '#FFF5C0', scale: 0.72, wing: 3, state: 'perch', timer: 160 }
+      { x: 60, y: 140, tx: 160, ty: 200, c1: '#A8DCFA', c2: '#FFF6B8', edge: '#FFFFFF', scale: 0.95, wing: 0, state: 'fly', timer: 140 },
+      { x: window.innerWidth - 70, y: 260, tx: window.innerWidth - 130, ty: 190, c1: '#FFE98A', c2: '#B8E3FF', edge: '#FFFFFF', scale: 0.82, wing: 1.5, state: 'fly', timer: 110 },
+      { x: 90, y: window.innerHeight - 160, tx: 180, ty: window.innerHeight - 230, c1: '#FFC7DC', c2: '#FFF5C0', edge: '#FFFFFF', scale: 0.78, wing: 3, state: 'perch', timer: 150 }
     ];
 
-    function drawButterfly(ctx, bf) {
+    function drawButterfly3D(ctx, bf) {
       const flap = bf.state === 'perch'
-        ? 0.45 + Math.sin(bf.wing * 0.35) * 0.18
-        : 0.25 + Math.abs(Math.sin(bf.wing)) * 0.85;
+        ? 0.42 + Math.sin(bf.wing * 0.3) * 0.18
+        : 0.15 + Math.abs(Math.sin(bf.wing)) * 0.9;
 
       ctx.save();
       ctx.translate(bf.x, bf.y);
       ctx.rotate(bf.angle || 0);
       ctx.scale(bf.scale, bf.scale);
 
-      // Sayap Kiri
+      // Bayangan 3D halus di bawah kupu-kupu
       ctx.save();
-      ctx.scale(flap, 1);
-      ctx.fillStyle = bf.color;
-      ctx.strokeStyle = bf.edge;
-      ctx.lineWidth = 1.5;
+      ctx.translate(5, 10);
+      ctx.scale(flap * 0.9, 0.85);
+      ctx.fillStyle = 'rgba(58, 107, 143, 0.16)';
       ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.bezierCurveTo(-18, -18, -28, -2, -14, 8);
-      ctx.bezierCurveTo(-24, 16, -12, 26, 0, 10);
+      ctx.ellipse(0, 0, 22, 14, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
       ctx.restore();
 
-      // Sayap Kanan
-      ctx.save();
-      ctx.scale(-flap, 1);
-      ctx.fillStyle = bf.color;
-      ctx.strokeStyle = bf.edge;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.bezierCurveTo(-18, -18, -28, -2, -14, 8);
-      ctx.bezierCurveTo(-24, 16, -12, 26, 0, 10);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
+      const drawWing = (side) => {
+        ctx.save();
+        ctx.scale(side * flap, 1);
 
-      // Badan
+        // Gradasi 3D sayap
+        const grad = ctx.createRadialGradient(-8, -6, 2, -12, 4, 28);
+        grad.addColorStop(0, '#FFFFFF');
+        grad.addColorStop(0.35, bf.c1);
+        grad.addColorStop(0.85, bf.c2);
+        grad.addColorStop(1, bf.edge);
+
+        ctx.shadowColor = bf.c2;
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.lineWidth = 1.4;
+
+        // Sayap atas
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(-18, -24, -32, -8, -16, 6);
+        ctx.bezierCurveTo(-26, 16, -12, 28, 0, 10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Aksen urat & bintik glitter di sayap
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.beginPath(); ctx.arc(-16, -6, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-11, 14, 1.8, 0, Math.PI * 2); ctx.fill();
+
+        ctx.restore();
+      };
+
+      drawWing(1);
+      drawWing(-1);
+
+      // Badan 3D mengilap
       ctx.fillStyle = '#3A6B8F';
       ctx.beginPath();
-      ctx.ellipse(0, 4, 2.2, 8, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 3, 2.3, 9, 0, 0, Math.PI * 2);
       ctx.fill();
+      // Antena
+      ctx.strokeStyle = '#3A6B8F';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-1, -5); ctx.quadraticCurveTo(-5, -13, -8, -14);
+      ctx.moveTo(1, -5); ctx.quadraticCurveTo(5, -13, 8, -14);
+      ctx.stroke();
 
       ctx.restore();
     }
 
     function animateButterflies() {
       bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+
+      // Update & gambar jejak glitter fairytale di belakang kupu-kupu
+      for (let i = wingTrails.length - 1; i >= 0; i--) {
+        const t = wingTrails[i];
+        t.y += t.vy;
+        t.alpha -= 0.02;
+        if (t.alpha <= 0) {
+          wingTrails.splice(i, 1);
+          continue;
+        }
+        drawStar(bCtx, t.x, t.y, t.size, t.color, t.alpha);
+      }
+
       butterflies.forEach(bf => {
-        bf.wing += bf.state === 'perch' ? 0.08 : 0.24;
+        bf.wing += bf.state === 'perch' ? 0.08 : 0.28;
         bf.timer--;
 
         if (bf.state === 'fly') {
+          // Tabur serbuk glitter fairytale saat terbang
+          if (Math.random() < 0.45) {
+            wingTrails.push({
+              x: bf.x + (Math.random() - 0.5) * 18,
+              y: bf.y + (Math.random() - 0.5) * 18,
+              vy: Math.random() * 0.6 + 0.2,
+              size: Math.random() * 4.5 + 2.5,
+              alpha: 0.95,
+              color: ['#FFFFFF', '#FFF5C0', '#FFE680', '#D4EBFA'][Math.floor(Math.random() * 4)]
+            });
+          }
+
           const dx = bf.tx - bf.x;
           const dy = bf.ty - bf.y;
           const dist = Math.hypot(dx, dy);
           if (dist < 10 || bf.timer <= 0) {
             bf.state = 'perch';
-            bf.timer = 140 + Math.random() * 140;
+            bf.timer = 130 + Math.random() * 140;
           } else {
-            bf.x += (dx / dist) * 1.4;
-            bf.y += (dy / dist) * 1.4;
-            bf.angle = Math.atan2(dy, dx) * 0.25;
+            bf.x += (dx / dist) * 1.55;
+            bf.y += (dy / dist) * 1.55;
+            bf.angle = Math.atan2(dy, dx) * 0.22;
           }
         } else {
           if (bf.timer <= 0) {
             bf.state = 'fly';
             bf.tx = 40 + Math.random() * (bCanvas.width - 80);
-            bf.ty = 80 + Math.random() * (bCanvas.height - 160);
+            bf.ty = 80 + Math.random() * (bCanvas.height - 170);
             bf.timer = 180 + Math.random() * 150;
           }
         }
 
-        drawButterfly(bCtx, bf);
+        drawButterfly3D(bCtx, bf);
       });
       requestAnimationFrame(animateButterflies);
     }
@@ -1212,13 +1387,14 @@
     function openInvitation() {
       document.getElementById('cover').classList.add('open');
       document.body.classList.remove('lock-scroll');
+      document.getElementById('bottom-nav').classList.add('show');
       revealOnScroll();
       loadYouTubeAudio();
       const vid = document.getElementById('bg-video');
       if (vid) vid.play().catch(() => {});
     }
 
-    // Variasi Animasi Scroll
+    // Variasi Animasi Scroll + Active Nav Highlight
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1230,6 +1406,13 @@
     function revealOnScroll() {
       document.querySelectorAll('.anim-up, .anim-left, .anim-right, .anim-zoom').forEach(el => observer.observe(el));
     }
+
+    document.querySelectorAll('#bottom-nav .nav-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#bottom-nav .nav-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
 
     // Countdown ke Minggu, 10 Januari 2027 (Resepsi)
     const targetDate = new Date('2027-01-10T08:00:00+07:00').getTime();

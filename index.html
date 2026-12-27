@@ -398,7 +398,7 @@
       }
     }
 
-    /* Couple Info + Foto Pop-out Miring Samping (Sesuai Contoh S.A.H (2).jpg) */
+    /* Couple Info + Foto Pop-out Miring Samping */
     .person-box {
       background: rgba(212, 235, 250, 0.48);
       backdrop-filter: blur(8px);
@@ -520,7 +520,14 @@
       font-family: 'Fredoka', sans-serif;
       font-size: 18px;
       color: var(--blue-deep);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+    }
+
+    .event-tagline {
+      font-size: 12px;
+      color: var(--blue-deep);
+      font-style: italic;
+      margin-bottom: 8px;
     }
 
     .event-detail {
@@ -818,14 +825,14 @@
   <section id="cover">
     <div class="cover-card glass-card">
       <div class="washi-tape washi-top"></div>
-      <div class="badge-cute">The Wedding Of ✨</div>
+      <div class="badge-cute">Soft Launch: Officially Halal Soon ✨</div>
 
       <!-- Bingkai Love Scratch Card -->
       <div class="scratch-love-wrap">
         <img id="coverCouplePhoto" src="couple.jpg" onerror="this.src='https://via.placeholder.com/400x400/D4EBFA/4A7DA3?text=Yani+%26+Arpan'" alt="Foto Mempelai">
         <canvas id="scratchCanvas"></canvas>
       </div>
-      <div class="scratch-hint">👆 Gesek-gesek love di atas untuk melihat foto mempelai</div>
+      <div class="scratch-hint">Gesek dikit dong, malu-malu nih 👀</div>
 
       <h1 class="couple-script">Yani &amp; Arpan</h1>
       <p class="cover-date">Minggu, 10 Januari 2027</p>
@@ -835,7 +842,7 @@
         <div id="guest-name">Tamu Undangan</div>
       </div>
 
-      <button class="btn-open" onclick="openInvitation()">💌 Buka Undangan</button>
+      <button class="btn-open" onclick="openInvitation()">💌 Intip Undangan</button>
     </div>
   </section>
 
@@ -870,14 +877,14 @@
       </div>
 
       <p class="quote-text">
-        "Halo semuanya... dengan penuh rasa syukur dan sedikit malu-malu, kami ingin berbagi kabar bahagia ini. Kehadiran dan doa kalian bakal bikin hari kami terasa jauh lebih hangat."
+        "Hai semuanya... jujur agak deg-degan dan malu-malu banget nulis ini. Akhirnya momen yang selama ini cuma ada di doa, pelan-pelan jadi nyata juga. Kalau kamu punya waktu luang, mampir yuk—kehadiran kamu bakal bikin hari kami terasa jauh lebih manis."
       </p>
     </section>
 
     <!-- Countdown ke Tanggal 10 (Resepsi) -->
     <section id="sec-countdown" class="diary-card glass-card anim-zoom">
-      <h2 class="section-title">Menuju Hari Resepsi</h2>
-      <p style="font-size: 13px; color: var(--text-main);">Minggu, 10 Januari 2027</p>
+      <h2 class="section-title">Counting Down Our Sweet Day</h2>
+      <p style="font-size: 13px; color: var(--text-main);">Nggak kerasa, bentar lagi ketemu di Minggu, 10 Januari 2027 🩵</p>
       <div class="countdown" id="countdown">
         <div class="cd-item"><span class="cd-num" id="cd-days">0</span><span class="cd-label">Hari</span></div>
         <div class="cd-item"><span class="cd-num" id="cd-hours">0</span><span class="cd-label">Jam</span></div>
@@ -890,7 +897,7 @@
     <section id="sec-mempelai" class="diary-card glass-card anim-up">
       <div class="washi-tape washi-top"></div>
       <h2 class="section-title">Mempelai</h2>
-      <p style="font-size: 13px; color: var(--text-main);">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud melangsungkan pernikahan:</p>
+      <p style="font-size: 13px; color: var(--text-main);">Dengan bismillah dan penuh rasa syukur, kenalin dua orang yang akhirnya sepakat buat melangkah bareng:</p>
 
       <div class="person-box bride anim-left">
         <img id="bridePhoto" class="person-photo-pop" src="yani.png" onerror="this.src='https://via.placeholder.com/200x260/FFF5C0/4A7DA3?text=Yani'" alt="Yani">
@@ -922,26 +929,29 @@
     <!-- Jadwal Acara -->
     <section id="sec-acara" class="diary-card glass-card anim-up">
       <h2 class="section-title">Save The Date</h2>
+      <p style="font-size: 13px; color: var(--text-main);">Jangan lupa dicatat di kalender ya, biar nggak kelewat 🌼</p>
 
       <div class="event-box anim-left">
         <h3>💍 Akad Nikah</h3>
+        <div class="event-tagline">Momen sakral &amp; paling bikin haru.</div>
         <div class="event-detail" id="txtAkadDate">Jumat, 08 Januari 2027</div>
         <div class="event-sub" id="txtAkadPlace">Pukul: - WIB<br>Bertempat di Desa Air Nyatoh</div>
       </div>
 
       <div class="event-box anim-right" style="background: rgba(255, 245, 192, 0.52);">
         <h3>🎉 Resepsi</h3>
+        <div class="event-tagline">Waktunya ketemu, foto bareng, dan makan enak!</div>
         <div class="event-detail" id="txtResepsiDate">Minggu, 10 Januari 2027</div>
         <div class="event-sub" id="txtResepsiPlace">Pukul: - WIB<br>Bertempat di Desa Air Nyatoh</div>
-        <a id="linkResepsiMaps" href="https://maps.app.goo.gl/jQLmLwyhhiDGeHWX7?g_st=aw" target="_blank" rel="noopener" class="btn-maps">📍 Buka Google Maps</a>
+        <a id="linkResepsiMaps" href="https://maps.app.goo.gl/jQLmLwyhhiDGeHWX7?g_st=aw" target="_blank" rel="noopener" class="btn-maps">📍 Ikutin Arah ke Lokasi</a>
       </div>
     </section>
 
     <!-- RSVP & Ucapan -->
     <section id="sec-rsvp" class="diary-card glass-card anim-zoom">
       <div class="washi-tape washi-tl"></div>
-      <h2 class="section-title">Buku Tamu &amp; Doa</h2>
-      <p style="font-size: 13px; color: var(--text-main);">Tinggalkan ucapan manis dan konfirmasi kehadiranmu ya!</p>
+      <h2 class="section-title">Tinggalin Jejak Manis 💌</h2>
+      <p style="font-size: 13px; color: var(--text-main);">Boleh banget drop doa, ucapan, atau konfirmasi kehadiranmu di sini. Dibaca sambil senyum-senyum nih nanti.</p>
 
       <form class="rsvp-form" id="rsvpForm">
         <input type="text" id="rsvpName" placeholder="Nama kamu" required>
@@ -950,8 +960,8 @@
           <option value="Ragu-ragu">Masih Ragu-ragu</option>
           <option value="Tidak Hadir">Maaf Belum Bisa Hadir</option>
         </select>
-        <textarea id="rsvpMsg" rows="3" placeholder="Tulis doa atau ucapan..." required></textarea>
-        <button type="submit" class="btn-submit">Kirim Ucapan 💌</button>
+        <textarea id="rsvpMsg" rows="3" placeholder="Tulis doa paling baik buat kami ya..." required></textarea>
+        <button type="submit" class="btn-submit">Kirim Doa ✨</button>
       </form>
 
       <div class="wish-list" id="wishList"></div>
@@ -960,7 +970,7 @@
     <!-- Penutup -->
     <section class="diary-card glass-card anim-up">
       <p class="quote-text" style="font-style: normal;">
-        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+        Makasih banyak ya udah mampir sampai akhir. Doa baik kalian adalah kado paling berharga buat kami. Sampai ketemu di Desa Air Nyatoh, hati-hati di jalan nanti!
       </p>
       <div class="couple-script" style="font-size: 30px; margin-top: 12px;">Yani &amp; Arpan</div>
     </section>
@@ -1035,7 +1045,7 @@
   </div>
 
   <script>
-    const CONFIG_KEY = 'wedding_cfg_yani_arpan_v4';
+    const CONFIG_KEY = 'wedding_cfg_yani_arpan_v5';
     const STORAGE_KEY = 'wishes_yani_arpan';
 
     let appConfig = JSON.parse(localStorage.getItem(CONFIG_KEY) || JSON.stringify({
@@ -1237,7 +1247,6 @@
       ctx.rotate(bf.angle || 0);
       ctx.scale(bf.scale, bf.scale);
 
-      // Bayangan 3D halus di bawah kupu-kupu
       ctx.save();
       ctx.translate(5, 10);
       ctx.scale(flap * 0.9, 0.85);
@@ -1251,7 +1260,6 @@
         ctx.save();
         ctx.scale(side * flap, 1);
 
-        // Gradasi 3D sayap
         const grad = ctx.createRadialGradient(-8, -6, 2, -12, 4, 28);
         grad.addColorStop(0, '#FFFFFF');
         grad.addColorStop(0.35, bf.c1);
@@ -1264,7 +1272,6 @@
         ctx.strokeStyle = 'rgba(255,255,255,0.9)';
         ctx.lineWidth = 1.4;
 
-        // Sayap atas
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.bezierCurveTo(-18, -24, -32, -8, -16, 6);
@@ -1273,7 +1280,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Aksen urat & bintik glitter di sayap
         ctx.fillStyle = 'rgba(255,255,255,0.85)';
         ctx.beginPath(); ctx.arc(-16, -6, 2.2, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(-11, 14, 1.8, 0, Math.PI * 2); ctx.fill();
@@ -1284,12 +1290,10 @@
       drawWing(1);
       drawWing(-1);
 
-      // Badan 3D mengilap
       ctx.fillStyle = '#3A6B8F';
       ctx.beginPath();
       ctx.ellipse(0, 3, 2.3, 9, 0, 0, Math.PI * 2);
       ctx.fill();
-      // Antena
       ctx.strokeStyle = '#3A6B8F';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -1303,7 +1307,6 @@
     function animateButterflies() {
       bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
 
-      // Update & gambar jejak glitter fairytale di belakang kupu-kupu
       for (let i = wingTrails.length - 1; i >= 0; i--) {
         const t = wingTrails[i];
         t.y += t.vy;
@@ -1320,7 +1323,6 @@
         bf.timer--;
 
         if (bf.state === 'fly') {
-          // Tabur serbuk glitter fairytale saat terbang
           if (Math.random() < 0.45) {
             wingTrails.push({
               x: bf.x + (Math.random() - 0.5) * 18,
@@ -1510,7 +1512,7 @@
 
       lines.forEach(name => {
         const link = `${baseUrl}?to=${encodeURIComponent(name).replace(/%20/g, '+')}`;
-        const msg = `Assalamualaikum Wr. Wb.\n\nKepada Yth. ${name},\n\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami:\n*Yani & Arpan*\nMinggu, 10 Januari 2027\n\nLink undangan:\n${link}\n\nTerima kasih atas doa dan kehadirannya.`;
+        const msg = `Assalamualaikum Wr. Wb.\n\nHai ${name} ✨\nJujur agak malu-malu sih ngabarinnya, tapi Alhamdulillah akhirnya tiba juga hari bahagia kami:\n\n*Yani & Arpan*\nMinggu, 10 Januari 2027\n\nDetail acara & lokasi bisa langsung dicek di sini ya:\n${link}\n\nBakal senang banget kalau kamu bisa mampir dan kirim doa buat kami. Terima kasih banyak 🩵`;
         const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
         const item = document.createElement('div');
         item.className = 'wa-item';

@@ -555,6 +555,7 @@
       border-radius: 999px;
       border: 2px solid #fff;
       transition: transform 0.2s ease;
+      cursor: pointer;
     }
 
     .btn-maps:hover {
@@ -714,7 +715,7 @@
       text-decoration: none;
     }
 
-    /* Modal Admin */
+    /* Modal Backdrop Umum (Login & Editor) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -732,12 +733,12 @@
     }
 
     .modal-box {
-      background: rgba(255, 253, 247, 0.96);
+      background: rgba(255, 253, 247, 0.97);
       border: 3px solid var(--blue-mid);
       border-radius: 22px;
-      max-width: 440px;
+      max-width: 460px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
       padding: 22px;
       position: relative;
@@ -758,36 +759,13 @@
       cursor: pointer;
     }
 
-    .admin-tabs {
-      display: flex;
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .admin-tab {
-      flex: 1;
-      padding: 8px;
-      border-radius: 10px;
-      border: 2px solid var(--blue-pastel);
-      background: #fff;
-      font-family: 'Fredoka', sans-serif;
-      color: var(--blue-deep);
-      cursor: pointer;
-    }
-
-    .admin-tab.active {
-      background: var(--blue-deep);
-      color: #fff;
-      border-color: var(--blue-deep);
-    }
-
     .admin-label {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--blue-deep);
-      margin-top: 10px;
-      margin-bottom: 4px;
+      margin-top: 8px;
+      margin-bottom: 3px;
     }
 
     .admin-input, .admin-textarea {
@@ -797,6 +775,8 @@
       border: 1.5px solid var(--blue-mid);
       font-family: 'Nunito', sans-serif;
       font-size: 13px;
+      background: #fff;
+      color: var(--text-main);
     }
 
     .wa-item {
@@ -935,14 +915,14 @@
         <h3>💍 Akad Nikah</h3>
         <div class="event-tagline">Momen sakral &amp; paling bikin haru.</div>
         <div class="event-detail" id="txtAkadDate">Jumat, 08 Januari 2027</div>
-        <div class="event-sub" id="txtAkadPlace">Pukul: 08.00 s.d 09.00 WIB<br>Bertempat di Desa Air Nyatoh</div>
+        <div class="event-sub" id="txtAkadPlace">Pukul: 08.00 - 09.00 WIB<br>Bertempat di Desa Air Nyatoh</div>
       </div>
 
       <div class="event-box anim-right" style="background: rgba(255, 245, 192, 0.52);">
         <h3>🎉 Resepsi</h3>
         <div class="event-tagline">Waktunya ketemu, foto bareng, dan makan enak!</div>
         <div class="event-detail" id="txtResepsiDate">Minggu, 10 Januari 2027</div>
-        <div class="event-sub" id="txtResepsiPlace">Pukul: 09.00 s.d selesai WIB<br>Gang SDN 8 Simter RT 03 Desa Air Nyatoh</div>
+        <div class="event-sub" id="txtResepsiPlace">Pukul: 09.00 s.d selesi WIB<br>Gang SDN 8 Simter RT 03 Dusun I Desa Air Nyatoh</div>
         <a id="linkResepsiMaps" href="https://maps.app.goo.gl/jQLmLwyhhiDGeHWX7?g_st=aw" target="_blank" rel="noopener" class="btn-maps">📍 Ikutin Arah ke Lokasi</a>
       </div>
     </section>
@@ -982,7 +962,7 @@
     </div>
   </main>
 
-  <!-- Modal Dual-Role Admin -->
+  <!-- MODAL 1: LOGIN & SEBAR TAMU -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-box">
       <button class="modal-close" onclick="closeAdmin()">×</button>
@@ -993,59 +973,117 @@
         <label class="admin-label">Password Admin</label>
         <input type="password" id="adminPassInput" class="admin-input" placeholder="Masukkan password...">
         <button class="btn-submit" style="width:100%; margin-top:10px;" onclick="loginAdmin()">Masuk</button>
-        <p style="font-size:11px; color:var(--text-soft); margin-top:6px;">
-          *Default: <b>sebar123</b> (Sebar Tamu) atau <b>admin123</b> (Admin Konten)<br>
+        <p style="font-size:11px; color:var(--text-soft); margin-top:8px;">
+          *Default: <b>sebar123</b> (Sebar Tamu) atau <b>admin123</b> (Admin Konten &amp; Musik)<br>
           *Akses cepat via link: tambahkan <b>?admin=1</b> di belakang URL undangan.
         </p>
       </div>
 
-      <!-- Panel -->
-      <div id="adminPanelView" style="display:none;">
-        <div class="admin-tabs">
-          <button class="admin-tab active" id="tabSebar" onclick="switchAdminTab('sebar')">Sebar Tamu</button>
-          <button class="admin-tab" id="tabKonten" onclick="switchAdminTab('konten')" style="display:none;">Admin Konten</button>
+      <!-- View Sebar Tamu (muncul untuk sebar123) -->
+      <div id="viewSebar" style="display:none; margin-top:12px;">
+        <p style="font-size:12px; color:var(--blue-deep); font-weight:700; margin-bottom:6px;">📲 Generator Link Sebar Tamu</p>
+        <label class="admin-label">Masukkan Nama Tamu (1 nama per baris)</label>
+        <textarea id="multiGuestInput" class="admin-textarea" rows="4" placeholder="Budi Santoso&#10;Siti Aminah&#10;Keluarga Pak Joko"></textarea>
+        <button class="btn-submit" style="width:100%; margin-top:8px;" onclick="generateGuestLinks()">Generate Link &amp; Pesan WA</button>
+        <div id="generatedLinksBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADMIN KONTEN & MUSIK (GAYA PASTEL DIARY) -->
+  <div id="editor-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 500px; padding: 0; overflow: hidden;">
+      <!-- Header -->
+      <div style="background: var(--blue-deep); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h3 style="font-family:'Fredoka',sans-serif; font-size:17px;">🛡️ Admin Pengelola Konten &amp; Musik</h3>
+          <p style="font-size:11px; opacity:0.85;">Kelola data mempelai, foto, musik latar, dan export file GitHub.</p>
+        </div>
+        <button onclick="closeEditorModal()" class="modal-close" style="position:static; background:rgba(255,255,255,0.2); color:#fff;">×</button>
+      </div>
+
+      <!-- Body -->
+      <div style="padding: 18px; max-height: 78vh; overflow-y: auto; font-size: 12px;">
+        <!-- 1. Publish Permanen ke GitHub Pages -->
+        <div style="background: linear-gradient(135deg, #3A6B8F, #264A66); color:#fff; border-radius:16px; padding:14px; margin-bottom:16px;">
+          <h4 style="font-family:'Fredoka',sans-serif; color:var(--butter); margin-bottom:4px;">Publish Permanen ke GitHub Pages</h4>
+          <p style="font-size:11px; opacity:0.9; margin-bottom:10px; line-height:1.5;">
+            Unduh file <code style="background:rgba(0,0,0,0.25); padding:1px 5px; border-radius:4px;">index.html</code> yang sudah mengunci seluruh perubahan Anda. Upload/timpa ke repo GitHub agar semua tamu melihat data final.
+          </p>
+          <button type="button" onclick="exportFinalHtml()" style="width:100%; background:var(--butter); color:var(--blue-deep); border:none; border-radius:10px; padding:10px; font-family:'Fredoka',sans-serif; font-weight:600; cursor:pointer;">
+            ⬇️ Simpan &amp; Export index.html Final untuk GitHub
+          </button>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+            <button type="button" onclick="exportConfigJson()" style="background:rgba(255,255,255,0.16); color:#fff; border:none; border-radius:10px; padding:8px; cursor:pointer; font-size:11px;">
+              📄 Backup JSON
+            </button>
+            <label style="background:rgba(255,255,255,0.16); color:#fff; border-radius:10px; padding:8px; cursor:pointer; font-size:11px; text-align:center;">
+              📤 Import JSON
+              <input type="file" id="input-import-json" accept=".json" style="display:none;" onchange="importConfigJson(event)">
+            </label>
+          </div>
         </div>
 
-        <!-- Tab Sebar Tamu -->
-        <div id="viewSebar">
-          <label class="admin-label">Masukkan Nama Tamu (1 nama per baris)</label>
-          <textarea id="multiGuestInput" class="admin-textarea" rows="4" placeholder="Budi Santoso&#10;Siti Aminah&#10;Keluarga Pak Joko"></textarea>
-          <button class="btn-submit" style="width:100%; margin-top:8px;" onclick="generateGuestLinks()">Generate Link &amp; Pesan WA</button>
-          <div id="generatedLinksBox"></div>
-        </div>
-
-        <!-- Tab Admin Konten -->
-        <div id="viewKonten" style="display:none;">
-          <label class="admin-label">URL / Nama File Foto Couple (Scratch &amp; Polaroid)</label>
-          <input type="text" id="cfgCouplePhoto" class="admin-input" placeholder="couple.jpg">
-
-          <label class="admin-label">URL / Nama File Foto Mempelai Wanita (Yani - PNG Transparan)</label>
-          <input type="text" id="cfgBridePhoto" class="admin-input" placeholder="yani.png">
-
-          <label class="admin-label">URL / Nama File Foto Mempelai Pria (Arpan - PNG Transparan)</label>
-          <input type="text" id="cfgGroomPhoto" class="admin-input" placeholder="arpan.png">
-
-          <label class="admin-label">URL / Nama File Video Latar Belakang (.mp4)</label>
-          <input type="text" id="cfgBgVideo" class="admin-input" placeholder="yaniarpan.mp4">
-
-          <label class="admin-label">Link / ID Video YouTube Musik</label>
-          <input type="text" id="cfgYtId" class="admin-input" placeholder="Contoh: dQw4w9WgXcQ">
-
-          <label class="admin-label">Mulai (detik) / Selesai (detik)</label>
-          <div style="display:flex; gap:8px;">
-            <input type="number" id="cfgYtStart" class="admin-input" value="0">
-            <input type="number" id="cfgYtEnd" class="admin-input" value="0">
+        <!-- 2. Audio Latar (MP3 GitHub / YouTube / Suara Alam) -->
+        <div style="background:rgba(212,235,250,0.45); border:1.5px solid var(--blue-mid); border-radius:16px; padding:14px; margin-bottom:16px;">
+          <p style="font-family:'Fredoka',sans-serif; color:var(--blue-deep); font-size:12px; margin-bottom:8px;">🎵 Audio Latar (MP3 GitHub / YouTube / Alam)</p>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:10px;">
+            <button type="button" class="audio-source-btn" data-choice="mp3" onclick="setAudioChoice('mp3')" style="padding:7px 4px; border-radius:10px; border:1.5px solid var(--blue-mid); font-size:10.5px; cursor:pointer; background:#fff; color:var(--blue-deep); font-weight:700;">MP3 GitHub</button>
+            <button type="button" class="audio-source-btn" data-choice="youtube" onclick="setAudioChoice('youtube')" style="padding:7px 4px; border-radius:10px; border:1.5px solid var(--blue-deep); font-size:10.5px; cursor:pointer; background:var(--blue-deep); color:#fff; font-weight:700;">YouTube</button>
+            <button type="button" class="audio-source-btn" data-choice="nature" onclick="setAudioChoice('nature')" style="padding:7px 4px; border-radius:10px; border:1.5px solid var(--blue-mid); font-size:10.5px; cursor:pointer; background:#fff; color:var(--blue-deep); font-weight:700;">Suara Alam</button>
           </div>
 
-          <button class="btn-submit" style="width:100%; margin-top:12px;" onclick="saveConfig()">Simpan Pengaturan</button>
-          <button class="btn-maps" style="width:100%; margin-top:8px; text-align:center;" onclick="exportConfigJson()">Export JSON</button>
+          <div id="mp3-audio-fields" style="display:none; margin-bottom:8px;">
+            <label class="admin-label">Path / URL File MP3 (Rekomendasi: ./musik.mp3)</label>
+            <input type="text" id="edit-mp3-url" class="admin-input" placeholder="./musik.mp3">
+          </div>
+
+          <div id="youtube-trimmer-fields" style="margin-bottom:8px;">
+            <label class="admin-label">Link Video / Musik YouTube</label>
+            <input type="text" id="edit-youtube-url" class="admin-input" placeholder="https://www.youtube.com/watch?v=... atau youtu.be/..." oninput="detectYtId(this.value)">
+            <p style="font-size:10.5px; color:var(--text-soft); margin-top:4px;">Video ID terdeteksi: <strong id="detected-yt-id">-</strong></p>
+          </div>
+
+          <div id="audio-trim-controls" style="border-top:1px dashed var(--blue-mid); padding-top:8px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div>
+                <label class="admin-label">Waktu Mulai (mm:ss / detik)</label>
+                <input type="text" id="edit-yt-start" class="admin-input" placeholder="00:13 atau 13">
+              </div>
+              <div>
+                <label class="admin-label">Waktu Selesai (mm:ss / detik)</label>
+                <input type="text" id="edit-yt-end" class="admin-input" placeholder="01:05 atau 65">
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="edit-yt-loop" checked>
+                <span>Ulangi otomatis (Loop)</span>
+              </label>
+              <button type="button" onclick="testAudioClip()" style="background:var(--blue-deep); color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:11px; cursor:pointer;">▶ Uji Coba Audio</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Pengaturan Foto & Video Latar -->
+        <div style="background:rgba(255,245,192,0.55); border:1.5px solid var(--butter-dark); border-radius:16px; padding:14px;">
+          <p style="font-family:'Fredoka',sans-serif; color:var(--blue-deep); font-size:12px; margin-bottom:6px;">🖼️ Foto &amp; Video Latar</p>
+          <label class="admin-label">Foto Couple (Cover &amp; Polaroid)</label>
+          <input type="text" id="cfgCouplePhoto" class="admin-input" placeholder="couple.jpg">
+          <label class="admin-label">Foto Mempelai Wanita (PNG Transparan)</label>
+          <input type="text" id="cfgBridePhoto" class="admin-input" placeholder="yani.png">
+          <label class="admin-label">Foto Mempelai Pria (PNG Transparan)</label>
+          <input type="text" id="cfgGroomPhoto" class="admin-input" placeholder="arpan.png">
+          <label class="admin-label">Video Latar Belakang (.mp4)</label>
+          <input type="text" id="cfgBgVideo" class="admin-input" placeholder="yaniarpan.mp4">
+          <button type="button" onclick="saveEditorConfig()" class="btn-submit" style="width:100%; margin-top:12px;">💾 Simpan Sementara (Browser)</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const CONFIG_KEY = 'wedding_cfg_yani_arpan_v5';
+    const CONFIG_KEY = 'wedding_cfg_yani_arpan_v6';
     const STORAGE_KEY = 'wishes_yani_arpan';
 
     let appConfig = JSON.parse(localStorage.getItem(CONFIG_KEY) || JSON.stringify({
@@ -1053,9 +1091,12 @@
       bridePhoto: 'yani.png',
       groomPhoto: 'arpan.png',
       bgVideo: 'yaniarpan.mp4',
+      audioChoice: 'youtube',
+      mp3Url: './musik.mp3',
       ytId: '',
       ytStart: 0,
-      ytEnd: 0
+      ytEnd: 0,
+      ytLoop: true
     }));
 
     function applyConfig() {
@@ -1360,28 +1401,49 @@
     }
     animateButterflies();
 
-    // YouTube Music Control
+    // Audio Control (MP3 GitHub / YouTube / Suara Alam)
     let musicPlaying = false;
-    function loadYouTubeAudio() {
-      if (!appConfig.ytId) return;
-      const start = appConfig.ytStart ? `&start=${appConfig.ytStart}` : '';
-      const end = appConfig.ytEnd && appConfig.ytEnd > 0 ? `&end=${appConfig.ytEnd}` : '';
-      document.getElementById('yt-player-wrap').innerHTML = `
-        <iframe id="yt-iframe" width="1" height="1"
-          src="https://www.youtube.com/embed/${appConfig.ytId}?autoplay=1&loop=1&playlist=${appConfig.ytId}${start}${end}"
-          allow="autoplay"></iframe>`;
-      musicPlaying = true;
-      document.getElementById('music-toggle').style.display = 'block';
+    let mp3AudioObj = null;
+
+    function playBackgroundAudio() {
+      stopBackgroundAudio();
+      if (appConfig.audioChoice === 'mp3' && appConfig.mp3Url) {
+        mp3AudioObj = new Audio(appConfig.mp3Url);
+        mp3AudioObj.loop = !!appConfig.ytLoop;
+        if (appConfig.ytStart) mp3AudioObj.currentTime = appConfig.ytStart;
+        mp3AudioObj.play().catch(() => {});
+        musicPlaying = true;
+        document.getElementById('music-toggle').style.display = 'block';
+        document.getElementById('music-toggle').textContent = '🎵';
+      } else if (appConfig.audioChoice === 'youtube' && appConfig.ytId) {
+        const start = appConfig.ytStart ? `&start=${appConfig.ytStart}` : '';
+        const end = appConfig.ytEnd && appConfig.ytEnd > 0 ? `&end=${appConfig.ytEnd}` : '';
+        const loop = appConfig.ytLoop ? `&loop=1&playlist=${appConfig.ytId}` : '';
+        document.getElementById('yt-player-wrap').innerHTML = `
+          <iframe id="yt-iframe" width="1" height="1"
+            src="https://www.youtube.com/embed/${appConfig.ytId}?autoplay=1${loop}${start}${end}"
+            allow="autoplay"></iframe>`;
+        musicPlaying = true;
+        document.getElementById('music-toggle').style.display = 'block';
+        document.getElementById('music-toggle').textContent = '🎵';
+      }
     }
+
+    function stopBackgroundAudio() {
+      if (mp3AudioObj) {
+        mp3AudioObj.pause();
+        mp3AudioObj = null;
+      }
+      document.getElementById('yt-player-wrap').innerHTML = '';
+      musicPlaying = false;
+    }
+
     function toggleMusic() {
-      const wrap = document.getElementById('yt-player-wrap');
       if (musicPlaying) {
-        wrap.innerHTML = '';
-        musicPlaying = false;
+        stopBackgroundAudio();
         document.getElementById('music-toggle').textContent = '🔇';
       } else {
-        loadYouTubeAudio();
-        document.getElementById('music-toggle').textContent = '🎵';
+        playBackgroundAudio();
       }
     }
 
@@ -1391,7 +1453,7 @@
       document.body.classList.remove('lock-scroll');
       document.getElementById('bottom-nav').classList.add('show');
       revealOnScroll();
-      loadYouTubeAudio();
+      playBackgroundAudio();
       const vid = document.getElementById('bg-video');
       if (vid) vid.play().catch(() => {});
     }
@@ -1481,27 +1543,23 @@
       document.getElementById('adminModal').classList.remove('show');
     }
 
+    function closeEditorModal() {
+      document.getElementById('editor-modal').classList.remove('show');
+    }
+
     function loginAdmin() {
       const pass = document.getElementById('adminPassInput').value;
-      if (pass === 'sebar123' || pass === 'admin123') {
+      if (pass === 'sebar123') {
         document.getElementById('adminLoginView').style.display = 'none';
-        document.getElementById('adminPanelView').style.display = 'block';
-        if (pass === 'admin123') {
-          document.getElementById('tabKonten').style.display = 'block';
-          fillAdminFields();
-        } else {
-          document.getElementById('tabKonten').style.display = 'none';
-        }
+        document.getElementById('viewSebar').style.display = 'block';
+      } else if (pass === 'admin123') {
+        document.getElementById('adminModal').classList.remove('show');
+        document.getElementById('editor-modal').classList.add('show');
+        fillEditorFields();
+        setAudioChoice(appConfig.audioChoice || 'youtube');
       } else {
         alert('Password salah!');
       }
-    }
-
-    function switchAdminTab(tab) {
-      document.getElementById('tabSebar').classList.toggle('active', tab === 'sebar');
-      document.getElementById('tabKonten').classList.toggle('active', tab === 'konten');
-      document.getElementById('viewSebar').style.display = tab === 'sebar' ? 'block' : 'none';
-      document.getElementById('viewKonten').style.display = tab === 'konten' ? 'block' : 'none';
     }
 
     function generateGuestLinks() {
@@ -1521,29 +1579,76 @@
       });
     }
 
-    function fillAdminFields() {
+    // Fungsi Admin Konten & Musik (#editor-modal)
+    let audioChoice = appConfig.audioChoice || 'youtube';
+
+    function parseTimeToSec(val) {
+      if (!val) return 0;
+      const s = String(val).trim();
+      if (s.includes(':')) {
+        const [m, sec] = s.split(':').map(Number);
+        return (m || 0) * 60 + (sec || 0);
+      }
+      return Number(s) || 0;
+    }
+
+    function extractYtId(url) {
+      if (!url) return '';
+      const m = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : (url.length === 11 ? url : '');
+    }
+
+    function detectYtId(val) {
+      const id = extractYtId(val);
+      document.getElementById('detected-yt-id').textContent = id || '-';
+    }
+
+    function setAudioChoice(choice) {
+      audioChoice = choice;
+      document.querySelectorAll('.audio-source-btn').forEach(btn => {
+        const active = btn.dataset.choice === choice;
+        btn.style.background = active ? 'var(--blue-deep)' : '#fff';
+        btn.style.color = active ? '#fff' : 'var(--blue-deep)';
+      });
+      document.getElementById('mp3-audio-fields').style.display = choice === 'mp3' ? 'block' : 'none';
+      document.getElementById('youtube-trimmer-fields').style.display = choice === 'youtube' ? 'block' : 'none';
+      document.getElementById('audio-trim-controls').style.display = choice === 'nature' ? 'none' : 'block';
+    }
+
+    function fillEditorFields() {
+      document.getElementById('edit-mp3-url').value = appConfig.mp3Url || './musik.mp3';
+      document.getElementById('edit-youtube-url').value = appConfig.ytId || '';
+      document.getElementById('detected-yt-id').textContent = appConfig.ytId || '-';
+      document.getElementById('edit-yt-start').value = appConfig.ytStart || '';
+      document.getElementById('edit-yt-end').value = appConfig.ytEnd || '';
+      document.getElementById('edit-yt-loop').checked = appConfig.ytLoop !== false;
       document.getElementById('cfgCouplePhoto').value = appConfig.couplePhoto || '';
       document.getElementById('cfgBridePhoto').value = appConfig.bridePhoto || '';
       document.getElementById('cfgGroomPhoto').value = appConfig.groomPhoto || '';
       document.getElementById('cfgBgVideo').value = appConfig.bgVideo || '';
-      document.getElementById('cfgYtId').value = appConfig.ytId || '';
-      document.getElementById('cfgYtStart').value = appConfig.ytStart || 0;
-      document.getElementById('cfgYtEnd').value = appConfig.ytEnd || 0;
     }
 
-    function saveConfig() {
+    function saveEditorConfig() {
       appConfig = {
+        audioChoice: audioChoice,
+        mp3Url: document.getElementById('edit-mp3-url').value.trim() || './musik.mp3',
+        ytId: extractYtId(document.getElementById('edit-youtube-url').value.trim()) || appConfig.ytId || '',
+        ytStart: parseTimeToSec(document.getElementById('edit-yt-start').value),
+        ytEnd: parseTimeToSec(document.getElementById('edit-yt-end').value),
+        ytLoop: document.getElementById('edit-yt-loop').checked,
         couplePhoto: document.getElementById('cfgCouplePhoto').value.trim(),
         bridePhoto: document.getElementById('cfgBridePhoto').value.trim(),
         groomPhoto: document.getElementById('cfgGroomPhoto').value.trim(),
-        bgVideo: document.getElementById('cfgBgVideo').value.trim(),
-        ytId: document.getElementById('cfgYtId').value.trim(),
-        ytStart: Number(document.getElementById('cfgYtStart').value) || 0,
-        ytEnd: Number(document.getElementById('cfgYtEnd').value) || 0
+        bgVideo: document.getElementById('cfgBgVideo').value.trim()
       };
       localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig));
       applyConfig();
-      alert('Pengaturan tersimpan!');
+      alert('Pengaturan berhasil disimpan sementara di browser!');
+    }
+
+    function testAudioClip() {
+      saveEditorConfig();
+      playBackgroundAudio();
     }
 
     function exportConfigJson() {
@@ -1551,6 +1656,39 @@
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'config-yani-arpan.json';
+      a.click();
+    }
+
+    function importConfigJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          appConfig = { ...appConfig, ...imported };
+          localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig));
+          applyConfig();
+          fillEditorFields();
+          setAudioChoice(appConfig.audioChoice || 'youtube');
+          alert('Backup JSON berhasil di-import!');
+        } catch {
+          alert('File JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportFinalHtml() {
+      saveEditorConfig();
+      let html = document.documentElement.outerHTML;
+      const configRegex = /let appConfig = JSON\.parse\(localStorage\.getItem\(CONFIG_KEY\) \|\| JSON\.stringify\([\s\S]*?\)\);/;
+      const replacement = `let appConfig = JSON.parse(localStorage.getItem(CONFIG_KEY) || JSON.stringify(${JSON.stringify(appConfig, null, 2)}));`;
+      html = '<!DOCTYPE html>\n' + html.replace(configRegex, replacement);
+      const blob = new Blob([html], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
       a.click();
     }
   </script>

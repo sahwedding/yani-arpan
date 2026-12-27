@@ -1495,35 +1495,91 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Ucapan & RSVP (localStorage)
+    // Ucapan & RSVP (Sinkronisasi Google Apps Script agar terbaca di semua device)
+    const RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKtFYfVjLYAfwm7gn23hTKNoZcQ69ZMG56nv7XXJMp_feE0PYBW4cJ1UhRb9nJ4Pf-/exec';
     const wishListEl = document.getElementById('wishList');
-    function loadWishes() {
-      const wishes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = String(text || '');
+      return div.innerHTML;
+    }
+
+    function renderWishes(wishes) {
       wishListEl.innerHTML = '';
+      if (!wishes || wishes.length === 0) {
+        wishListEl.innerHTML = '<div style="text-align:center; font-size:12px; color:#4F6375; padding:10px;">Belum ada ucapan. Jadi yang pertama yuk! ✨</div>';
+        return;
+      }
       wishes.forEach(w => {
+        const name = w.name || w.nama || 'Tamu';
+        const status = w.status || w.kehadiran || 'Hadir';
+        const msg = w.msg || w.pesan || w.ucapan || '';
         const div = document.createElement('div');
         div.className = 'wish-item';
-        div.innerHTML = `<strong>${escapeHtml(w.name)}</strong><span class="wish-tag">${escapeHtml(w.status)}</span><p>${escapeHtml(w.msg)}</p>`;
+        div.innerHTML = `<strong>${escapeHtml(name)}</strong><span class="wish-tag">${escapeHtml(status)}</span><p>${escapeHtml(msg)}</p>`;
         wishListEl.appendChild(div);
       });
     }
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
+
+    async function loadWishes() {
+      wishListEl.innerHTML = '<div style="text-align:center; font-size:12px; color:#4F6375; padding:10px;">Memuat ucapan... ⏳</div>';
+      try {
+        const res = await fetch(RSVP_SCRIPT_URL, { method: 'GET', cache: 'no-store' });
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.data || data.wishes || []);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        renderWishes(list);
+      } catch (err) {
+        // Fallback ke cache lokal jika koneksi/CORS bermasalah
+        const localWishes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        renderWishes(localWishes);
+      }
     }
-    document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+
+    document.getElementById('rsvpForm').addEventListener('submit', async function(e) {
       e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
       const name = document.getElementById('rsvpName').value.trim();
       const status = document.getElementById('rsvpStatus').value;
       const msg = document.getElementById('rsvpMsg').value.trim();
       if (!name || !msg) return;
-      const wishes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      wishes.unshift({ name, status, msg });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
-      document.getElementById('rsvpMsg').value = '';
-      loadWishes();
+
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Mengirim... ⏳';
+
+      try {
+        const payload = new URLSearchParams({
+          name: name,
+          nama: name,
+          status: status,
+          kehadiran: status,
+          msg: msg,
+          pesan: msg,
+          ucapan: msg
+        });
+
+        await fetch(RSVP_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: payload
+        });
+
+        document.getElementById('rsvpMsg').value = '';
+        btn.textContent = 'Terkirim! ✨';
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = oldText;
+          loadWishes();
+        }, 1200);
+      } catch (err) {
+        alert('Gagal mengirim ucapan, coba lagi ya.');
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
     });
+
     loadWishes();
 
     // Hidden Admin Trigger (klik 3x cepat pada "S.A.H WEDDING" di footer)

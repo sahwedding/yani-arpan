@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
+<html lang="id"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Wedding of Yani &amp; Arpan</title>
@@ -801,17 +800,17 @@
 <body class="lock-scroll">
 
   <!-- Video Latar Belakang (Tampil dari Cover sampai Selesai) -->
-  <video id="bg-video" autoplay loop muted playsinline>
+  <video id="bg-video" autoplay="" loop="" muted="" playsinline="">
     <source id="bg-video-src" src="yaniarpan.mp4" type="video/mp4">
   </video>
   <div class="bg-overlay"></div>
 
   <!-- Canvas Glitter Fairytale & Kupu-Kupu 3D + Jejak Glitter -->
-  <canvas id="glitter-canvas"></canvas>
-  <canvas id="butterfly-canvas"></canvas>
+  <canvas id="glitter-canvas" width="1280" height="585"></canvas>
+  <canvas id="butterfly-canvas" width="1280" height="585"></canvas>
 
   <!-- Cover Transparan -->
-  <section id="cover">
+  <section id="cover" class="">
     <div class="cover-card glass-card">
       <div class="washi-tape washi-top"></div>
       <div class="badge-cute">Soft Launch: Officially Halal Soon ✨</div>
@@ -836,11 +835,11 @@
   </section>
 
   <!-- Music Toggle & Hidden YouTube Container -->
-  <button id="music-toggle" onclick="toggleMusic()">🎵</button>
+  <button id="music-toggle" onclick="toggleMusic()" style="display: none;">🎵</button>
   <div id="yt-player-wrap" style="position:fixed; left:-9999px; width:1px; height:1px; overflow:hidden;"></div>
 
   <!-- Menu Navigasi Bawah -->
-  <nav id="bottom-nav">
+  <nav id="bottom-nav" class="">
     <a href="#sec-opening" class="nav-btn active"><span class="ico">🏠</span><span>Awal</span></a>
     <a href="#sec-countdown" class="nav-btn"><span class="ico">⏳</span><span>Hitung</span></a>
     <a href="#sec-mempelai" class="nav-btn"><span class="ico">💑</span><span>Mempelai</span></a>
@@ -852,7 +851,7 @@
   <main class="wrapper">
 
     <!-- Opening -->
-    <section id="sec-opening" class="diary-card glass-card anim-up">
+    <section id="sec-opening" class="diary-card glass-card anim-up anim-active">
       <div class="washi-tape washi-tl"></div>
       <div class="washi-tape washi-br"></div>
       <div class="badge-cute">Pastel Diary • 2027</div>
@@ -871,14 +870,14 @@
     </section>
 
     <!-- Countdown ke Tanggal 10 (Resepsi) -->
-    <section id="sec-countdown" class="diary-card glass-card anim-zoom">
+    <section id="sec-countdown" class="diary-card glass-card anim-zoom anim-active">
       <h2 class="section-title">Counting Down Our Sweet Day</h2>
       <p style="font-size: 13px; color: var(--text-main);">Nggak kerasa, bentar lagi ketemu di Minggu, 10 Januari 2027 🩵</p>
       <div class="countdown" id="countdown">
-        <div class="cd-item"><span class="cd-num" id="cd-days">0</span><span class="cd-label">Hari</span></div>
-        <div class="cd-item"><span class="cd-num" id="cd-hours">0</span><span class="cd-label">Jam</span></div>
-        <div class="cd-item"><span class="cd-num" id="cd-mins">0</span><span class="cd-label">Menit</span></div>
-        <div class="cd-item"><span class="cd-num" id="cd-secs">0</span><span class="cd-label">Detik</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-days">11</span><span class="cd-label">Hari</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-hours">16</span><span class="cd-label">Jam</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-mins">13</span><span class="cd-label">Menit</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-secs">2</span><span class="cd-label">Detik</span></div>
       </div>
     </section>
 
@@ -937,19 +936,19 @@
     </section>
 
     <!-- RSVP & Ucapan -->
-    <section id="sec-rsvp" class="diary-card glass-card anim-zoom">
+    <section id="sec-rsvp" class="diary-card glass-card anim-zoom anim-active">
       <div class="washi-tape washi-tl"></div>
       <h2 class="section-title">Tinggalin Jejak Manis 💌</h2>
       <p style="font-size: 13px; color: var(--text-main);">Boleh banget drop doa, ucapan, atau konfirmasi kehadiranmu di sini. Dibaca sambil senyum-senyum nih nanti.</p>
 
       <form class="rsvp-form" id="rsvpForm">
-        <input type="text" id="rsvpName" placeholder="Nama kamu" required>
-        <select id="rsvpStatus" required>
+        <input type="text" id="rsvpName" placeholder="Nama kamu" required="">
+        <select id="rsvpStatus" required="">
           <option value="Hadir">InsyaAllah Hadir</option>
           <option value="Ragu-ragu">Masih Ragu-ragu</option>
           <option value="Tidak Hadir">Maaf Belum Bisa Hadir</option>
         </select>
-        <textarea id="rsvpMsg" rows="3" placeholder="Tulis doa paling baik buat kami ya..." required></textarea>
+        <textarea id="rsvpMsg" rows="3" placeholder="Tulis doa paling baik buat kami ya..." required=""></textarea>
         <button type="submit" class="btn-submit">Kirim Doa ✨</button>
       </form>
 
@@ -957,7 +956,7 @@
     </section>
 
     <!-- Penutup -->
-    <section class="diary-card glass-card anim-up">
+    <section class="diary-card glass-card anim-up anim-active">
       <p class="quote-text" style="font-style: normal;">
         Makasih banyak ya udah mampir sampai akhir. Doa baik kalian adalah kado paling berharga buat kami. Sampai ketemu di Desa Air Nyatoh, hati-hati di jalan nanti!
       </p>
@@ -992,7 +991,9 @@
       <div id="viewSebar" style="display:none; margin-top:12px;">
         <p style="font-size:12px; color:var(--blue-deep); font-weight:700; margin-bottom:6px;">📲 Generator Link Sebar Tamu</p>
         <label class="admin-label">Masukkan Nama Tamu (1 nama per baris)</label>
-        <textarea id="multiGuestInput" class="admin-textarea" rows="4" placeholder="Budi Santoso&#10;Siti Aminah&#10;Keluarga Pak Joko"></textarea>
+        <textarea id="multiGuestInput" class="admin-textarea" rows="4" placeholder="Budi Santoso
+Siti Aminah
+Keluarga Pak Joko"></textarea>
         <button class="btn-submit" style="width:100%; margin-top:8px;" onclick="generateGuestLinks()">Generate Link &amp; Pesan WA</button>
         <div id="generatedLinksBox"></div>
       </div>
@@ -1050,7 +1051,7 @@
           <div id="youtube-trimmer-fields" style="margin-bottom: 8px; display: block;">
             <label class="admin-label">Link Video / Musik YouTube</label>
             <input type="text" id="edit-youtube-url" class="admin-input" placeholder="https://www.youtube.com/watch?v=... atau youtu.be/..." oninput="detectYtId(this.value)">
-            <p style="font-size:10.5px; color:var(--text-soft); margin-top:4px;">Video ID terdeteksi: <strong id="detected-yt-id">hkGFR1y9SnU</strong></p>
+            <p style="font-size:10.5px; color:var(--text-soft); margin-top:4px;">Video ID terdeteksi: <strong id="detected-yt-id">ByWZL3Cuu98</strong></p>
           </div>
 
           <div id="audio-trim-controls" style="border-top: 1px dashed var(--blue-mid); padding-top: 8px; display: block;">
@@ -1066,7 +1067,7 @@
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
               <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="edit-yt-loop" checked>
+                <input type="checkbox" id="edit-yt-loop" checked="">
                 <span>Ulangi otomatis (Loop)</span>
               </label>
               <button type="button" onclick="testAudioClip()" style="background:var(--blue-deep); color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:11px; cursor:pointer;">▶ Uji Coba Audio</button>
@@ -1096,17 +1097,17 @@
     const STORAGE_KEY = 'wishes_yani_arpan';
 
     let appConfig = JSON.parse(localStorage.getItem(CONFIG_KEY) || JSON.stringify({
-      "audioChoice": "youtube",
-      "mp3Url": "./musik.mp3",
-      "ytId": "hkGFR1y9SnU",
-      "ytStart": 64,
-      "ytEnd": 120,
-      "ytLoop": true,
-      "couplePhoto": "couple.jpg",
-      "bridePhoto": "yani.png",
-      "groomPhoto": "arpan.png",
-      "bgVideo": "yaniarpan.mp4"
-    }));
+  "audioChoice": "youtube",
+  "mp3Url": "./musik.mp3",
+  "ytId": "ByWZL3Cuu98",
+  "ytStart": 87,
+  "ytEnd": 200,
+  "ytLoop": true,
+  "couplePhoto": "couple.jpg",
+  "bridePhoto": "yani.png",
+  "groomPhoto": "arpan.png",
+  "bgVideo": "yaniarpan.mp4"
+}));
 
     function applyConfig() {
       if (appConfig.couplePhoto) {
@@ -1786,5 +1787,6 @@
       a.click();
     }
   </script>
-</body>
-</html>
+
+
+</body></html>

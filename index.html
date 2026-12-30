@@ -1693,8 +1693,7 @@ Keluarga Pak Joko"></textarea>
     }
 
     function generateGuestLinks() {
-      const lines = document.getElementById('multiGuestInput').value.split('
-').map(s => s.trim()).filter(Boolean);
+      const lines = document.getElementById('multiGuestInput').value.split('\n').map(s => s.trim()).filter(Boolean);
       const box = document.getElementById('generatedLinksBox');
       const baseUrl = window.location.origin + window.location.pathname;
       box.innerHTML = '';
@@ -1858,8 +1857,7 @@ Bakal senang banget kalau kamu bisa mampir dan kirim doa buat kami. Terima kasih
       let html = clone.outerHTML;
       const configRegex = /let appConfig = JSON\.parse\(localStorage\.getItem\(CONFIG_KEY\) \|\| JSON\.stringify\([\s\S]*?\)\);/;
       const replacement = `let appConfig = JSON.parse(localStorage.getItem(CONFIG_KEY) || JSON.stringify(${JSON.stringify(appConfig, null, 2)}));`;
-      html = '<!DOCTYPE html>
-' + html.replace(configRegex, replacement);
+      html = '<!DOCTYPE html>\n' + html.replace(configRegex, replacement);
 
       const blob = new Blob([html], { type: 'text/html' });
       const a = document.createElement('a');

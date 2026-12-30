@@ -1467,8 +1467,8 @@ Keluarga Pak Joko"></textarea>
         const loop = appConfig.ytLoop ? `&loop=1&playlist=${appConfig.ytId}` : '';
         document.getElementById('yt-player-wrap').innerHTML = `
           <iframe id="yt-iframe" width="1" height="1"
-            src="https://www.youtube.com/embed/${appConfig.ytId}?autoplay=1${loop}${start}${end}"
-            allow="autoplay"></iframe>`;
+            src="https://www.youtube.com/embed/${appConfig.ytId}?autoplay=1&playsinline=1&enablejsapi=1${loop}${start}${end}"
+            allow="autoplay; encrypted-media"></iframe>`;
         musicPlaying = true;
         document.getElementById('music-toggle').style.display = 'block';
         document.getElementById('music-toggle').textContent = '🎵';
@@ -1495,6 +1495,10 @@ Keluarga Pak Joko"></textarea>
 
     // Buka Undangan dengan Efek Sparkle Burst + Zoom-Blur Gen Z
     function openInvitation() {
+      playBackgroundAudio();
+      const vid = document.getElementById('bg-video');
+      if (vid) vid.play().catch(() => {});
+
       const btn = document.querySelector('.btn-open');
       if (btn) {
         const rect = btn.getBoundingClientRect();
@@ -1528,9 +1532,6 @@ Keluarga Pak Joko"></textarea>
         revealOnScroll();
       }, 220);
 
-      playBackgroundAudio();
-      const vid = document.getElementById('bg-video');
-      if (vid) vid.play().catch(() => {});
     }
 
     // Variasi Animasi Scroll + Active Nav Highlight

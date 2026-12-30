@@ -1693,6 +1693,38 @@ Keluarga Pak Joko"></textarea>
       }
     }
 
+    function copyWaMessage(btn) {
+      const text = decodeURIComponent(btn.dataset.msg || '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const old = btn.textContent;
+          btn.textContent = 'Tersalin!';
+          setTimeout(() => { btn.textContent = old; }, 1400);
+        }).catch(() => fallbackCopyText(text, btn));
+      } else {
+        fallbackCopyText(text, btn);
+      }
+    }
+
+    function fallbackCopyText(text, btn) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        const old = btn.textContent;
+        btn.textContent = 'Tersalin!';
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      } catch (e) {
+        alert('Gagal menyalin otomatis. Silakan salin manual dari kotak pesan.');
+      }
+      ta.remove();
+    }
+
     function generateGuestLinks() {
       const lines = document.getElementById('multiGuestInput').value.split('\n').map(s => s.trim()).filter(Boolean);
       const box = document.getElementById('generatedLinksBox');
@@ -1703,20 +1735,27 @@ Keluarga Pak Joko"></textarea>
         const link = `${baseUrl}?to=${encodeURIComponent(name).replace(/%20/g, '+')}`;
         const msg = `Assalamualaikum Wr. Wb.
 
-Hai ${name} ✨
+Hai ${name},
 Jujur agak malu-malu sih ngabarinnya, tapi Alhamdulillah akhirnya tiba juga hari bahagia kami:
 
 *Yani & Arpan*
-Minggu, 10 Januari 2027
+Akad: Jumat, 08 Januari 2027 (13.00 WIB - selesai)
+Resepsi: Minggu, 10 Januari 2027 (09.00 WIB - selesai)
 
 Detail acara & lokasi bisa langsung dicek di sini ya:
 ${link}
 
-Bakal senang banget kalau kamu bisa mampir dan kirim doa buat kami. Terima kasih banyak 🩵`;
+Bakal senang banget kalau kamu bisa mampir dan kirim doa buat kami. Terima kasih banyak.`;
         const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        const encodedMsg = encodeURIComponent(msg);
         const item = document.createElement('div');
         item.className = 'wa-item';
-        item.innerHTML = `<strong>${escapeHtml(name)}</strong><br><a href="${link}" target="_blank" style="word-break:break-all; color:#3A6B8F;">${link}</a><br><a href="${waUrl}" target="_blank" class="btn-maps" style="margin-top:6px; padding:4px 10px; font-size:11px;">Kirim WA</a>`;
+        item.innerHTML = `<strong>${escapeHtml(name)}</strong><br>` +
+          `<a href="${link}" target="_blank" style="word-break:break-all; color:#3A6B8F;">${link}</a>` +
+          `<div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">` +
+          `<a href="${waUrl}" target="_blank" class="btn-maps" style="padding:5px 10px; font-size:11px;">Kirim WA</a>` +
+          `<button type="button" class="btn-maps" data-msg="${encodedMsg}" onclick="copyWaMessage(this)" style="padding:5px 10px; font-size:11px; background:#D4EBFA;">Salin Pesan WA</button>` +
+          `</div>`;
         box.appendChild(item);
       });
     }

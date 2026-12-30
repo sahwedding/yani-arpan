@@ -88,25 +88,37 @@
       z-index: 6;
     }
 
-    /* Cover Overlay Transparan agar Video Latar Terlihat */
+    /* Cover Overlay dengan Transisi Zoom-Blur Gen Z */
     #cover {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(212, 235, 250, 0.22);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
+      background: rgba(212, 235, 250, 0.25);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.85s ease;
     }
 
     #cover.open {
-      transform: translateY(-100%);
+      transform: scale(1.14);
       opacity: 0;
+      filter: blur(18px);
       pointer-events: none;
+    }
+
+    #cover .cover-card {
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.65s ease;
+    }
+
+    #cover.open .cover-card {
+      transform: scale(0.92) translateY(-18px) rotate(-1.5deg);
+      opacity: 0;
     }
 
     /* Efek Kaca (Glassmorphism) */
@@ -271,17 +283,25 @@
     }
 
     .btn-open:active {
-      transform: translateY(3px);
+      transform: translateY(3px) scale(0.96);
       box-shadow: 0 3px 0 #264A66;
     }
 
-    /* Main Container */
+    /* Main Container dengan Efek Reveal Smooth */
     .wrapper {
       max-width: 480px;
       margin: 0 auto;
       padding: 24px 16px 115px;
       position: relative;
       z-index: 4;
+      transform: scale(0.96);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    body:not(.lock-scroll) .wrapper {
+      transform: scale(1);
+      opacity: 1;
     }
 
     /* Variasi Animasi Scroll (Tidak Monoton) */
@@ -381,7 +401,7 @@
       margin-top: 10px;
     }
 
-    /* Animasi Love Pop & Zoom Out saat Klik Foto Polaroid */
+    /* Animasi Love Pop & Zoom Out saat Klik Foto Polaroid / Tombol Cover */
     .love-burst {
       position: fixed;
       pointer-events: none;
@@ -642,7 +662,22 @@
       color: var(--text-main);
     }
 
-    /* Menu Navigasi Bawah (Glass Pill) */
+    /* Menu Navigasi Bawah (Glass Pill + Animasi Spring) */
+    @keyframes navSpringUp {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(45px) scale(0.9);
+      }
+      70% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-6px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+    }
+
     #bottom-nav {
       position: fixed;
       bottom: 14px;
@@ -664,6 +699,7 @@
 
     #bottom-nav.show {
       display: flex;
+      animation: navSpringUp 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
     .nav-btn {
@@ -806,11 +842,11 @@
   <div class="bg-overlay"></div>
 
   <!-- Canvas Glitter Fairytale & Kupu-Kupu 3D + Jejak Glitter -->
-  <canvas id="glitter-canvas" width="1280" height="585"></canvas>
-  <canvas id="butterfly-canvas" width="1280" height="585"></canvas>
+  <canvas id="glitter-canvas"></canvas>
+  <canvas id="butterfly-canvas"></canvas>
 
   <!-- Cover Transparan -->
-  <section id="cover" class="">
+  <section id="cover">
     <div class="cover-card glass-card">
       <div class="washi-tape washi-top"></div>
       <div class="badge-cute">Soft Launch: Officially Halal Soon ✨</div>
@@ -839,7 +875,7 @@
   <div id="yt-player-wrap" style="position:fixed; left:-9999px; width:1px; height:1px; overflow:hidden;"></div>
 
   <!-- Menu Navigasi Bawah -->
-  <nav id="bottom-nav" class="">
+  <nav id="bottom-nav">
     <a href="#sec-opening" class="nav-btn active"><span class="ico">🏠</span><span>Awal</span></a>
     <a href="#sec-countdown" class="nav-btn"><span class="ico">⏳</span><span>Hitung</span></a>
     <a href="#sec-mempelai" class="nav-btn"><span class="ico">💑</span><span>Mempelai</span></a>
@@ -851,7 +887,7 @@
   <main class="wrapper">
 
     <!-- Opening -->
-    <section id="sec-opening" class="diary-card glass-card anim-up anim-active">
+    <section id="sec-opening" class="diary-card glass-card anim-up">
       <div class="washi-tape washi-tl"></div>
       <div class="washi-tape washi-br"></div>
       <div class="badge-cute">Pastel Diary • 2027</div>
@@ -870,14 +906,14 @@
     </section>
 
     <!-- Countdown ke Tanggal 10 (Resepsi) -->
-    <section id="sec-countdown" class="diary-card glass-card anim-zoom anim-active">
+    <section id="sec-countdown" class="diary-card glass-card anim-zoom">
       <h2 class="section-title">Counting Down Our Sweet Day</h2>
       <p style="font-size: 13px; color: var(--text-main);">Nggak kerasa, bentar lagi ketemu di Minggu, 10 Januari 2027 🩵</p>
       <div class="countdown" id="countdown">
-        <div class="cd-item"><span class="cd-num" id="cd-days">11</span><span class="cd-label">Hari</span></div>
-        <div class="cd-item"><span class="cd-num" id="cd-hours">16</span><span class="cd-label">Jam</span></div>
-        <div class="cd-item"><span class="cd-num" id="cd-mins">13</span><span class="cd-label">Menit</span></div>
-        <div class="cd-item"><span class="cd-num" id="cd-secs">2</span><span class="cd-label">Detik</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-days">0</span><span class="cd-label">Hari</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-hours">0</span><span class="cd-label">Jam</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-mins">0</span><span class="cd-label">Menit</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-secs">0</span><span class="cd-label">Detik</span></div>
       </div>
     </section>
 
@@ -923,7 +959,7 @@
         <h3>💍 Akad Nikah</h3>
         <div class="event-tagline">Momen sakral &amp; paling bikin haru.</div>
         <div class="event-detail" id="txtAkadDate">Jumat, 08 Januari 2027</div>
-        <div class="event-sub" id="txtAkadPlace">Pukul: 08.00 - 09.00 WIB<br>Bertempat di Desa Air Nyatoh</div>
+        <div class="event-sub" id="txtAkadPlace">Pukul: 13.00 WIB - selesai<br>Bertempat di Desa Air Nyatoh</div>
       </div>
 
       <div class="event-box anim-right" style="background: rgba(255, 245, 192, 0.52);">
@@ -936,7 +972,7 @@
     </section>
 
     <!-- RSVP & Ucapan -->
-    <section id="sec-rsvp" class="diary-card glass-card anim-zoom anim-active">
+    <section id="sec-rsvp" class="diary-card glass-card anim-zoom">
       <div class="washi-tape washi-tl"></div>
       <h2 class="section-title">Tinggalin Jejak Manis 💌</h2>
       <p style="font-size: 13px; color: var(--text-main);">Boleh banget drop doa, ucapan, atau konfirmasi kehadiranmu di sini. Dibaca sambil senyum-senyum nih nanti.</p>
@@ -956,7 +992,7 @@
     </section>
 
     <!-- Penutup -->
-    <section class="diary-card glass-card anim-up anim-active">
+    <section class="diary-card glass-card anim-up">
       <p class="quote-text" style="font-style: normal;">
         Makasih banyak ya udah mampir sampai akhir. Doa baik kalian adalah kado paling berharga buat kami. Sampai ketemu di Desa Air Nyatoh, hati-hati di jalan nanti!
       </p>
@@ -1457,12 +1493,41 @@ Keluarga Pak Joko"></textarea>
       }
     }
 
-    // Buka Undangan
+    // Buka Undangan dengan Efek Sparkle Burst + Zoom-Blur Gen Z
     function openInvitation() {
+      const btn = document.querySelector('.btn-open');
+      if (btn) {
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const sparks = ['✨', '💖', '🩵', '💛', '🦋'];
+
+        for (let i = 0; i < 12; i++) {
+          const el = document.createElement('span');
+          el.className = 'love-burst';
+          el.textContent = sparks[Math.floor(Math.random() * sparks.length)];
+          el.style.left = cx + 'px';
+          el.style.top = cy + 'px';
+          el.style.fontSize = (18 + Math.random() * 14) + 'px';
+          el.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+          el.style.setProperty('--dy', (-40 - Math.random() * 120) + 'px');
+          el.style.setProperty('--dx2', (Math.random() - 0.5) * 280 + 'px');
+          el.style.setProperty('--dy2', (-110 - Math.random() * 140) + 'px');
+          el.style.setProperty('--rot', (Math.random() - 0.5) * 90 + 'deg');
+          el.style.setProperty('--rot2', (Math.random() - 0.5) * 140 + 'deg');
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 980);
+        }
+      }
+
       document.getElementById('cover').classList.add('open');
-      document.body.classList.remove('lock-scroll');
-      document.getElementById('bottom-nav').classList.add('show');
-      revealOnScroll();
+
+      setTimeout(() => {
+        document.body.classList.remove('lock-scroll');
+        document.getElementById('bottom-nav').classList.add('show');
+        revealOnScroll();
+      }, 220);
+
       playBackgroundAudio();
       const vid = document.getElementById('bg-video');
       if (vid) vid.play().catch(() => {});
@@ -1628,14 +1693,26 @@ Keluarga Pak Joko"></textarea>
     }
 
     function generateGuestLinks() {
-      const lines = document.getElementById('multiGuestInput').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const lines = document.getElementById('multiGuestInput').value.split('
+').map(s => s.trim()).filter(Boolean);
       const box = document.getElementById('generatedLinksBox');
       const baseUrl = window.location.origin + window.location.pathname;
       box.innerHTML = '';
 
       lines.forEach(name => {
         const link = `${baseUrl}?to=${encodeURIComponent(name).replace(/%20/g, '+')}`;
-        const msg = `Assalamualaikum Wr. Wb.\n\nHai ${name} ✨\nJujur agak malu-malu sih ngabarinnya, tapi Alhamdulillah akhirnya tiba juga hari bahagia kami:\n\n*Yani & Arpan*\nMinggu, 10 Januari 2027\n\nDetail acara & lokasi bisa langsung dicek di sini ya:\n${link}\n\nBakal senang banget kalau kamu bisa mampir dan kirim doa buat kami. Terima kasih banyak 🩵`;
+        const msg = `Assalamualaikum Wr. Wb.
+
+Hai ${name} ✨
+Jujur agak malu-malu sih ngabarinnya, tapi Alhamdulillah akhirnya tiba juga hari bahagia kami:
+
+*Yani & Arpan*
+Minggu, 10 Januari 2027
+
+Detail acara & lokasi bisa langsung dicek di sini ya:
+${link}
+
+Bakal senang banget kalau kamu bisa mampir dan kirim doa buat kami. Terima kasih banyak 🩵`;
         const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
         const item = document.createElement('div');
         item.className = 'wa-item';
@@ -1775,10 +1852,14 @@ Keluarga Pak Joko"></textarea>
       const adminModal = clone.querySelector('#adminModal');
       if (adminModal) adminModal.classList.remove('show');
 
+      // Hapus anim-active bawaan agar animasi scroll selalu mulai dari awal
+      clone.querySelectorAll('.anim-active').forEach(el => el.classList.remove('anim-active'));
+
       let html = clone.outerHTML;
       const configRegex = /let appConfig = JSON\.parse\(localStorage\.getItem\(CONFIG_KEY\) \|\| JSON\.stringify\([\s\S]*?\)\);/;
       const replacement = `let appConfig = JSON.parse(localStorage.getItem(CONFIG_KEY) || JSON.stringify(${JSON.stringify(appConfig, null, 2)}));`;
-      html = '<!DOCTYPE html>\n' + html.replace(configRegex, replacement);
+      html = '<!DOCTYPE html>
+' + html.replace(configRegex, replacement);
 
       const blob = new Blob([html], { type: 'text/html' });
       const a = document.createElement('a');

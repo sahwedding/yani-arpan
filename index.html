@@ -842,11 +842,11 @@
   <div class="bg-overlay"></div>
 
   <!-- Canvas Glitter Fairytale & Kupu-Kupu 3D + Jejak Glitter -->
-  <canvas id="glitter-canvas"></canvas>
-  <canvas id="butterfly-canvas"></canvas>
+  <canvas id="glitter-canvas" width="1280" height="585"></canvas>
+  <canvas id="butterfly-canvas" width="1280" height="585"></canvas>
 
   <!-- Cover Transparan -->
-  <section id="cover">
+  <section id="cover" class="">
     <div class="cover-card glass-card">
       <div class="washi-tape washi-top"></div>
       <div class="badge-cute">Soft Launch: Officially Halal Soon ✨</div>
@@ -875,7 +875,7 @@
   <div id="yt-player-wrap" style="position:fixed; left:-9999px; width:1px; height:1px; overflow:hidden;"></div>
 
   <!-- Menu Navigasi Bawah -->
-  <nav id="bottom-nav">
+  <nav id="bottom-nav" class="">
     <a href="#sec-opening" class="nav-btn active"><span class="ico">🏠</span><span>Awal</span></a>
     <a href="#sec-countdown" class="nav-btn"><span class="ico">⏳</span><span>Hitung</span></a>
     <a href="#sec-mempelai" class="nav-btn"><span class="ico">💑</span><span>Mempelai</span></a>
@@ -910,10 +910,10 @@
       <h2 class="section-title">Counting Down Our Sweet Day</h2>
       <p style="font-size: 13px; color: var(--text-main);">Nggak kerasa, bentar lagi ketemu di Minggu, 10 Januari 2027 🩵</p>
       <div class="countdown" id="countdown">
-        <div class="cd-item"><span class="cd-num" id="cd-days">0</span><span class="cd-label">Hari</span></div>
-        <div class="cd-item"><span class="cd-num" id="cd-hours">0</span><span class="cd-label">Jam</span></div>
-        <div class="cd-item"><span class="cd-num" id="cd-mins">0</span><span class="cd-label">Menit</span></div>
-        <div class="cd-item"><span class="cd-num" id="cd-secs">0</span><span class="cd-label">Detik</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-days">10</span><span class="cd-label">Hari</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-hours">17</span><span class="cd-label">Jam</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-mins">9</span><span class="cd-label">Menit</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-secs">37</span><span class="cd-label">Detik</span></div>
       </div>
     </section>
 
@@ -1074,17 +1074,17 @@ Keluarga Pak Joko"></textarea>
         <div style="background:rgba(212,235,250,0.45); border:1.5px solid var(--blue-mid); border-radius:16px; padding:14px; margin-bottom:16px;">
           <p style="font-family:'Fredoka',sans-serif; color:var(--blue-deep); font-size:12px; margin-bottom:8px;">🎵 Audio Latar (MP3 GitHub / YouTube / Alam)</p>
           <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:10px;">
-            <button type="button" class="audio-source-btn" data-choice="mp3" onclick="setAudioChoice('mp3')" style="padding:7px 4px; border-radius:10px; border:1.5px solid var(--blue-mid); font-size:10.5px; cursor:pointer; background:#fff; color:var(--blue-deep); font-weight:700;">MP3 GitHub</button>
-            <button type="button" class="audio-source-btn" data-choice="youtube" onclick="setAudioChoice('youtube')" style="padding:7px 4px; border-radius:10px; border:1.5px solid var(--blue-deep); font-size:10.5px; cursor:pointer; background:var(--blue-deep); color:#fff; font-weight:700;">YouTube</button>
+            <button type="button" class="audio-source-btn" data-choice="mp3" onclick="setAudioChoice('mp3')" style="padding: 7px 4px; border-radius: 10px; border: 1.5px solid var(--blue-mid); font-size: 10.5px; cursor: pointer; background: var(--blue-deep); color: rgb(255, 255, 255); font-weight: 700;">MP3 GitHub</button>
+            <button type="button" class="audio-source-btn" data-choice="youtube" onclick="setAudioChoice('youtube')" style="padding: 7px 4px; border-radius: 10px; border: 1.5px solid var(--blue-deep); font-size: 10.5px; cursor: pointer; background: rgb(255, 255, 255); color: var(--blue-deep); font-weight: 700;">YouTube</button>
             <button type="button" class="audio-source-btn" data-choice="nature" onclick="setAudioChoice('nature')" style="padding:7px 4px; border-radius:10px; border:1.5px solid var(--blue-mid); font-size:10.5px; cursor:pointer; background:#fff; color:var(--blue-deep); font-weight:700;">Suara Alam</button>
           </div>
 
-          <div id="mp3-audio-fields" style="display:none; margin-bottom:8px;">
+          <div id="mp3-audio-fields" style="display: block; margin-bottom: 8px;">
             <label class="admin-label">Path / URL File MP3 (Rekomendasi: ./musik.mp3)</label>
             <input type="text" id="edit-mp3-url" class="admin-input" placeholder="./musik.mp3">
           </div>
 
-          <div id="youtube-trimmer-fields" style="margin-bottom: 8px; display: block;">
+          <div id="youtube-trimmer-fields" style="margin-bottom: 8px; display: none;">
             <label class="admin-label">Link Video / Musik YouTube</label>
             <input type="text" id="edit-youtube-url" class="admin-input" placeholder="https://www.youtube.com/watch?v=... atau youtu.be/..." oninput="detectYtId(this.value)">
             <p style="font-size:10.5px; color:var(--text-soft); margin-top:4px;">Video ID terdeteksi: <strong id="detected-yt-id">ByWZL3Cuu98</strong></p>
@@ -1133,10 +1133,10 @@ Keluarga Pak Joko"></textarea>
     const STORAGE_KEY = 'wishes_yani_arpan';
 
     let appConfig = JSON.parse(localStorage.getItem(CONFIG_KEY) || JSON.stringify({
-  "audioChoice": "youtube",
-  "mp3Url": "./musik.mp3",
+  "audioChoice": "mp3",
+  "mp3Url": "./musik.m4a",
   "ytId": "ByWZL3Cuu98",
-  "ytStart": 87,
+  "ytStart": 44,
   "ytEnd": 200,
   "ytLoop": true,
   "couplePhoto": "couple.jpg",
@@ -1867,6 +1867,7 @@ Bakal senang banget kalau kamu bisa mampir dan kirim doa buat kami. Terima kasih
       a.click();
     }
   </script>
+
 
 
 </body></html>
